@@ -1,0 +1,16 @@
+/** Recursively freezes an object graph in place and returns it. */
+export function freezeDeep<T>(value: T): T {
+  if (value === null || typeof value !== "object") {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) {
+      freezeDeep(value[i]);
+    }
+    return Object.freeze(value);
+  }
+  for (const prop of Object.values(value as Record<string, unknown>)) {
+    freezeDeep(prop);
+  }
+  return Object.freeze(value);
+}

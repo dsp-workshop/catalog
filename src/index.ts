@@ -1,0 +1,258 @@
+import type {
+  BuildCategory,
+  ItemProto,
+  PrefabDesc,
+  RecipeProto,
+  SignalIconProto,
+  ToneProto,
+} from "./contracts.js";
+import {
+  ALL_TONES,
+  PALETTE_COLORS,
+  STANDARD_PALETTE_INDICES,
+  StandardPaletteColor,
+  TONES,
+  ToneId,
+} from "./data/appearance.js";
+import { BUILD_CATEGORIES } from "./data/build-menu.js";
+import {
+  ALL_ITEMS,
+  type AssemblingMachineItemId,
+  type ChemicalPlantItemId,
+  type ConveyorBeltItemId,
+  type GroundCombatDroneItemId,
+  ITEMS,
+  ItemId,
+  type LabItemId,
+  type PrefabItemId,
+  type SmelterItemId,
+  type SorterItemId,
+} from "./data/items.js";
+import {
+  CARGO_TABLES,
+  GAME_VERSION,
+  GRID_METRES,
+  LAYER_METRES,
+  SURFACE_RADIUS,
+  TECH_CAPS,
+} from "./data/meta.js";
+import { ALL_PREFABS, PREFABS } from "./data/prefabs.js";
+import {
+  ALL_RECIPES,
+  type AssemblingMachineRecipeId,
+  type ChemicalPlantRecipeId,
+  type LabRecipeId,
+  type MiniatureParticleColliderRecipeId,
+  type OilRefineryRecipeId,
+  RECIPES,
+  RecipeId,
+  RecipeType,
+  type SmelterRecipeId,
+} from "./data/recipes.js";
+import { ALL_SIGNAL_ICONS, SIGNAL_ICONS, SignalIconId } from "./data/signal-icons.js";
+
+export type {
+  AlternateModelSpec,
+  BuildCategory,
+  BuildCategorySlot,
+  CargoTables,
+  ColliderData,
+  IconDescriptor,
+  ItemProto,
+  LocalizedText,
+  LocalPose,
+  PortPose,
+  PrefabAssemblerSpec,
+  PrefabBattleBaseSpec,
+  PrefabBeaconSpec,
+  PrefabBeltSpec,
+  PrefabDesc,
+  PrefabDispenserSpec,
+  PrefabEjectorSpec,
+  PrefabFieldGeneratorSpec,
+  PrefabFractionatorSpec,
+  PrefabInserterSpec,
+  PrefabLabSpec,
+  PrefabMarkerSpec,
+  PrefabMinerSpec,
+  PrefabMonitorSpec,
+  PrefabPowerSpec,
+  PrefabSiloSpec,
+  PrefabStationSpec,
+  PrefabStorageSpec,
+  PrefabTankSpec,
+  PrefabTurretSpec,
+  Quaternion,
+  RecipeProto,
+  SignalIconCategory,
+  SignalIconProto,
+  TechCaps,
+  ToneProto,
+  Vector2,
+  Vector3,
+} from "./contracts.js";
+export {
+  type AssemblingMachineItemId,
+  type AssemblingMachineRecipeId,
+  CARGO_TABLES,
+  type ChemicalPlantItemId,
+  type ChemicalPlantRecipeId,
+  type ConveyorBeltItemId,
+  GAME_VERSION,
+  GRID_METRES,
+  type GroundCombatDroneItemId,
+  ItemId,
+  LAYER_METRES,
+  type LabItemId,
+  type LabRecipeId,
+  type MiniatureParticleColliderRecipeId,
+  type OilRefineryRecipeId,
+  PALETTE_COLORS,
+  type PrefabItemId,
+  RecipeId,
+  RecipeType,
+  SignalIconId,
+  type SmelterItemId,
+  type SmelterRecipeId,
+  type SorterItemId,
+  STANDARD_PALETTE_INDICES,
+  StandardPaletteColor,
+  SURFACE_RADIUS,
+  TECH_CAPS,
+  ToneId,
+};
+
+const PREFAB_BY_MODEL_INDEX: ReadonlyMap<number, PrefabDesc> = (() => {
+  const map = new Map<number, PrefabDesc>();
+  for (const prefab of ALL_PREFABS) {
+    if (!map.has(prefab.modelIndex)) {
+      map.set(prefab.modelIndex, prefab);
+    }
+    for (const alt of prefab.alternateModels) {
+      if (!map.has(alt.modelIndex)) {
+        map.set(alt.modelIndex, prefab);
+      }
+    }
+  }
+  return map;
+})();
+
+const RECIPES_BY_TYPE: ReadonlyMap<RecipeType, readonly RecipeProto[]> = (() => {
+  const groups = new Map<RecipeType, RecipeProto[]>();
+  for (const recipe of ALL_RECIPES) {
+    const list = groups.get(recipe.type);
+    if (list !== undefined) {
+      list.push(recipe);
+    } else {
+      groups.set(recipe.type, [recipe]);
+    }
+  }
+  const frozen = new Map<RecipeType, readonly RecipeProto[]>();
+  for (const [type, list] of groups) {
+    frozen.set(type, Object.freeze(list));
+  }
+  return frozen;
+})();
+
+const EMPTY_RECIPES: readonly RecipeProto[] = Object.freeze([]);
+
+const CATEGORY_BY_ID: ReadonlyMap<number, BuildCategory> = new Map(
+  BUILD_CATEGORIES.map((c) => [c.id, c]),
+);
+
+/** Returns the native {@link ItemProto} for a known {@link ItemId}. */
+export function getItem(id: ItemId): ItemProto;
+/** Returns the native {@link ItemProto} for `id`, or `undefined` if unknown. */
+export function getItem(id: number): ItemProto | undefined;
+export function getItem(id: number): ItemProto | undefined {
+  return (ITEMS as Readonly<Record<number, ItemProto>>)[id];
+}
+
+/** Returns all 175 native {@link ItemProto} entries ordered by ascending `id`. */
+export function getItems(): readonly ItemProto[] {
+  return ALL_ITEMS;
+}
+
+/** Returns the native {@link PrefabDesc} for a known {@link PrefabItemId}. */
+export function getPrefab(itemId: PrefabItemId): PrefabDesc;
+/** Returns the native {@link PrefabDesc} for `itemId`, or `undefined` if none exists. */
+export function getPrefab(itemId: number): PrefabDesc | undefined;
+export function getPrefab(itemId: number): PrefabDesc | undefined {
+  return (PREFABS as Readonly<Record<number, PrefabDesc>>)[itemId];
+}
+
+/**
+ * Returns the native {@link PrefabDesc} matching a primary or alternate `modelIndex`,
+ * or `undefined` if unknown. When multiple items share a `modelIndex` (such as `Accumulator`
+ * and `AccumulatorFull` sharing model `46`), returns the entry with the lowest `itemId`.
+ */
+export function getPrefabByModelIndex(modelIndex: number): PrefabDesc | undefined {
+  return PREFAB_BY_MODEL_INDEX.get(modelIndex);
+}
+
+/** Returns all 61 native {@link PrefabDesc} entries ordered by ascending `itemId`. */
+export function getPrefabs(): readonly PrefabDesc[] {
+  return ALL_PREFABS;
+}
+
+/** Returns the native {@link RecipeProto} for a known {@link RecipeId}. */
+export function getRecipe(id: RecipeId): RecipeProto;
+/** Returns the native {@link RecipeProto} for `id`, or `undefined` if unknown. */
+export function getRecipe(id: number): RecipeProto | undefined;
+export function getRecipe(id: number): RecipeProto | undefined {
+  return (RECIPES as Readonly<Record<number, RecipeProto>>)[id];
+}
+
+/** Returns all 162 native {@link RecipeProto} entries ordered by ascending `id`. */
+export function getRecipes(): readonly RecipeProto[] {
+  return ALL_RECIPES;
+}
+
+/** Returns all native {@link RecipeProto} entries matching `type`, ordered by ascending `id`. */
+export function getRecipesByType(type: RecipeType): readonly RecipeProto[] {
+  return RECIPES_BY_TYPE.get(type) ?? EMPTY_RECIPES;
+}
+
+/** Returns the native {@link SignalIconProto} for a known {@link SignalIconId}. */
+export function getSignalIcon(id: SignalIconId): SignalIconProto;
+/** Returns the native {@link SignalIconProto} for `id`, or `undefined` if unknown. */
+export function getSignalIcon(id: number): SignalIconProto | undefined;
+export function getSignalIcon(id: number): SignalIconProto | undefined {
+  return (SIGNAL_ICONS as Readonly<Record<number, SignalIconProto>>)[id];
+}
+
+/** Returns all 706 native {@link SignalIconProto} entries ordered by ascending `id`. */
+export function getSignalIcons(): readonly SignalIconProto[] {
+  return ALL_SIGNAL_ICONS;
+}
+
+/** Returns the native {@link ToneProto} for a known {@link ToneId}. */
+export function getTone(id: ToneId): ToneProto;
+/** Returns the native {@link ToneProto} for `id`, or `undefined` if unknown. */
+export function getTone(id: number): ToneProto | undefined;
+export function getTone(id: number): ToneProto | undefined {
+  return (TONES as Readonly<Record<number, ToneProto>>)[id];
+}
+
+/** Returns all 24 native {@link ToneProto} entries ordered by ascending `id`. */
+export function getTones(): readonly ToneProto[] {
+  return ALL_TONES;
+}
+
+/** Returns the 8-digit RGBA hex string at palette `index` (`0..255`), or `undefined` if out of range. */
+export function getPaletteColor(index: number): string | undefined {
+  if (!Number.isInteger(index) || index < 0 || index >= PALETTE_COLORS.length) {
+    return undefined;
+  }
+  return PALETTE_COLORS[index];
+}
+
+/** Returns the native {@link BuildCategory} by category `id` (`1..9`), or `undefined` if absent. */
+export function getBuildCategory(id: number): BuildCategory | undefined {
+  return CATEGORY_BY_ID.get(id);
+}
+
+/** Returns all 9 native {@link BuildCategory} entries ordered by {@link BuildCategory.order}. */
+export function getBuildCategories(): readonly BuildCategory[] {
+  return BUILD_CATEGORIES;
+}
