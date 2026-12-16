@@ -1,3 +1,15 @@
+/**
+ * Generated native game metadata and physical constants extracted from Dyson Sphere Program
+ * (`GAME_VERSION = "0.10.35.29659"`).
+ *
+ * Invariants:
+ * - Spatial constants (`GRID_METRES`, `LAYER_METRES`, `SURFACE_RADIUS`) are rounded with
+ *   `Math.fround` to match Unity's single-precision `float` arithmetic on a `200.2 m` planet
+ *   surface radius (1,000 equatorial grid cells, `4/3 m` vertical belt layer step).
+ * - Structured constants (`TECH_CAPS`, `CARGO_TABLES`) are deeply frozen via `freezeDeep`;
+ *   `CARGO_TABLES` arrays are densely indexed by proliferator points `0..10` in `0.001` units.
+ */
+
 import type { CargoTables, TechCaps } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 

@@ -1,3 +1,16 @@
+/**
+ * Generated static catalog of native Dyson Sphere Program speaker tones and building/foundation
+ * palette colors extracted from game assets.
+ *
+ * Invariants:
+ * - All exported enums, lookup maps, and arrays (`ToneId`, `TONES`, `ALL_TONES`,
+ *   `StandardPaletteColor`, `STANDARD_PALETTE_INDICES`, `PALETTE_COLORS`) are deeply frozen via
+ *   `freezeDeep` at module load time.
+ * - `TONES` maps numeric `ToneId` (`1..24`) in O(1); `ALL_TONES` is ordered by ascending `id`.
+ * - `PALETTE_COLORS` is a dense 256-entry (`0..255`) array of 8-digit RGBA hex strings for
+ *   direct O(1) index lookup.
+ */
+
 import type { ToneProto } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 

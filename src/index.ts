@@ -1,3 +1,19 @@
+/**
+ * Public facade and O(1) lookup layer for `@dspws/catalog`.
+ *
+ * Design decisions:
+ * - Native game data only: exposes raw Dyson Sphere Program static tables (items, prefabs,
+ *   recipes, signal icons, tones, palettes, build menu, and game constants) with zero runtime
+ *   dependencies and no derived gameplay or UI calculations.
+ * - Strict runtime immutability: every exported table, nested object, and precomputed index
+ *   bucket is deep-frozen at module initialization (`freezeDeep` / `Object.freeze`) so callers
+ *   can hold and share references safely without defensive copying.
+ * - O(1) queries with dual overload ergonomics: primary lookups index directly into frozen
+ *   ID-keyed records with typed overloads (known union ID -> non-nullable; arbitrary `number` ->
+ *   `T | undefined` for untrusted or modded blueprint IDs). Secondary indices
+ *   (`PREFAB_BY_MODEL_INDEX`, `RECIPES_BY_TYPE`, `CATEGORY_BY_ID`) are built once at module load.
+ */
+
 import type {
   BuildCategory,
   ItemProto,
@@ -122,6 +138,9 @@ export {
   ToneId,
 };
 
+// Precomputed O(1) reverse index covering both primary `modelIndex` and all `alternateModels`.
+// Because `ALL_PREFABS` is sorted by ascending `itemId`, keeping the first entry seen ensures
+// deterministic tie-breaking (lowest `itemId` wins) when multiple items share a `modelIndex`.
 const PREFAB_BY_MODEL_INDEX: ReadonlyMap<number, PrefabDesc> = (() => {
   const map = new Map<number, PrefabDesc>();
   for (const prefab of ALL_PREFABS) {
@@ -137,6 +156,9 @@ const PREFAB_BY_MODEL_INDEX: ReadonlyMap<number, PrefabDesc> = (() => {
   return map;
 })();
 
+// Precomputed O(1) recipe buckets grouped by `RecipeType`. Because `ALL_RECIPES` is ordered by
+// ascending `id`, each frozen bucket preserves ascending `id` order; missing types share the
+// frozen `EMPTY_RECIPES` sentinel to avoid per-call allocations.
 const RECIPES_BY_TYPE: ReadonlyMap<RecipeType, readonly RecipeProto[]> = (() => {
   const groups = new Map<RecipeType, RecipeProto[]>();
   for (const recipe of ALL_RECIPES) {

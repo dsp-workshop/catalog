@@ -1,3 +1,15 @@
+/**
+ * Generated static catalog of all 162 native Dyson Sphere Program `RecipeProto` definitions
+ * (`RecipeType`, `RecipeId`, machine-scoped recipe-ID unions, `RECIPES`, `ALL_RECIPES`) extracted
+ * from game prototype data, with `timeSpend` in raw game ticks (60 ticks/second).
+ *
+ * Invariants:
+ * - All exported enums, dictionaries, and arrays are deeply frozen via `freezeDeep` at load time.
+ * - `RECIPES` provides O(1) lookup keyed by native numeric `RecipeId`.
+ * - `ALL_RECIPES` is strictly ordered by ascending `id`, so `RecipeType` buckets built in
+ *   `src/index.ts` automatically preserve ascending `id` order.
+ */
+
 import type { RecipeProto } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 

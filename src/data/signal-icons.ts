@@ -1,3 +1,14 @@
+/**
+ * Generated static catalog of all 706 native Dyson Sphere Program signal icons (`SignalIconId`,
+ * `SIGNAL_ICONS`, `ALL_SIGNAL_ICONS`) spanning `Signal`, `Item`, `Vein`, `Recipe`, and `Tech`
+ * categories extracted from game icon/prototype tables.
+ *
+ * Invariants:
+ * - All exported maps and arrays are deeply frozen via `freezeDeep` at module load time.
+ * - `SIGNAL_ICONS` provides O(1) lookup keyed by native numeric `SignalIconId`.
+ * - `ALL_SIGNAL_ICONS` is strictly ordered by ascending `id`.
+ */
+
 import type { SignalIconProto } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 

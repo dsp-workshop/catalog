@@ -1,3 +1,22 @@
+/**
+ * Pure TypeScript data contracts for `@dspws/catalog`.
+ *
+ * Design decisions:
+ * - Native fidelity: types mirror Dyson Sphere Program's own data structures and native units so
+ *   downstream packages share one authoritative representation without lossy pre-conversion:
+ *   - Spatial vectors, poses, and colliders (`Vector3`, `LocalPose`, `PortPose`, `ColliderData`)
+ *     use native Unity local space (Y-up, metres, unit quaternions).
+ *   - Recipe durations (`timeSpend`), power rates (`*EnergyPerTick`), and periodic counters use
+ *     raw game ticks (60 ticks/second) and native game energy units.
+ *   - Proliferator multipliers (`CargoTables`) use native `0.001` fixed-point units indexed by
+ *     proliferator points `0..10`.
+ * - Compile-time immutability: all fields and collections are `readonly` to match the runtime
+ *   `freezeDeep` guarantee applied to every catalog table.
+ * - Composable capability specs on `PrefabDesc`: machine-specific fields (`power`, `belt`,
+ *   `inserter`, `assembler`, etc.) are factored into optional sub-interfaces present only when
+ *   the building supports that subsystem.
+ */
+
 import type { ToneId } from "./data/appearance.js";
 import type { ItemId, PrefabItemId } from "./data/items.js";
 import type { RecipeId, RecipeType } from "./data/recipes.js";

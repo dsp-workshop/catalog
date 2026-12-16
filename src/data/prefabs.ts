@@ -1,3 +1,15 @@
+/**
+ * Generated static catalog of all 61 native Dyson Sphere Program `PrefabDesc` building geometry,
+ * collider, port/slot, and capability descriptors (`PREFABS`, `ALL_PREFABS`) extracted from game
+ * prefab assets in Unity local coordinates (Y-up, metres).
+ *
+ * Invariants:
+ * - Deeply frozen via `freezeDeep` at module load time; safe to share without cloning.
+ * - `PREFABS` provides O(1) lookup keyed by native `PrefabItemId`.
+ * - `ALL_PREFABS` is strictly ordered by ascending `itemId`, which also establishes deterministic
+ *   lowest-`itemId` tie-breaking for reverse `modelIndex` lookups in `src/index.ts`.
+ */
+
 import type { PrefabDesc } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 import type { PrefabItemId } from "./items.js";

@@ -1,3 +1,13 @@
+/**
+ * Generated static catalog of all 175 native Dyson Sphere Program `ItemProto` definitions
+ * (`ItemId`, category item-ID unions, `ITEMS`, `ALL_ITEMS`) extracted from game prototype data.
+ *
+ * Invariants:
+ * - All exported dictionaries and arrays are deeply frozen via `freezeDeep` at module load time.
+ * - `ITEMS` provides O(1) lookup keyed by native numeric `ItemId`.
+ * - `ALL_ITEMS` is strictly ordered by ascending `id`.
+ */
+
 import type { ItemProto } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 

@@ -1,3 +1,12 @@
+/**
+ * Runtime immutability helper backing `@dspws/catalog`'s `readonly` TypeScript contracts.
+ *
+ * Recursively freezes static catalog object/array trees in place during module initialization so
+ * accidental mutations throw in strict mode instead of corrupting shared singleton lookup tables.
+ * Intentionally assumes acyclic plain-object/array data (generated static JSON-like tables) to
+ * avoid `WeakSet` allocation overhead at startup.
+ */
+
 /** Recursively freezes an object graph in place and returns it. */
 export function freezeDeep<T>(value: T): T {
   if (value === null || typeof value !== "object") {
