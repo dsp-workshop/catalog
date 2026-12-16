@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report incorrect or missing game data in @dspws/catalog
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Identify the affected item, recipe, prefab, or icon ID and the mismatch with the game.
+    validations:
+      required: true
+  - type: input
+    id: game_version
+    attributes:
+      label: Dyson Sphere Program Game Version
+      placeholder: "0.10.35.29659"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Expected vs Actual Values
+      description: Include the in-game value and what @dspws/catalog currently returns.
+    validations:
+      required: true

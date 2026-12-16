@@ -2,9 +2,32 @@
   "name": "@dspws/catalog",
   "version": "0.1.0",
   "description": "Zero-dependency Dyson Sphere Program native static game catalog (items, prefabs, recipes, signal icons, tones, palettes, and build menu).",
+  "license": "MIT",
   "type": "module",
   "private": false,
   "sideEffects": false,
+  "homepage": "https://github.com/dsp-workshop/catalog#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dsp-workshop/catalog.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dsp-workshop/catalog/issues"
+  },
+  "keywords": [
+    "dyson-sphere-program",
+    "dsp",
+    "catalog",
+    "items",
+    "recipes",
+    "prefabs",
+    "game-data",
+    "typescript",
+    "zero-dependency"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.0.0"
   },
@@ -18,7 +41,12 @@
   "files": [
     "dist",
     "spec",
-    "README.md"
+    "docs",
+    "skills",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -27,7 +55,8 @@
     "format": "biome format --write .",
     "check:spec": "node ./scripts/check-spec.mjs",
     "test": "vitest run",
-    "check": "pnpm typecheck && pnpm lint && pnpm check:spec && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm check:spec && pnpm test",
+    "prepublishOnly": "pnpm check && pnpm build"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

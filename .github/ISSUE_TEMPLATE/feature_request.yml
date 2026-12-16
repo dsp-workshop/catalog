@@ -1,0 +1,18 @@
+name: Feature Request
+description: Request additional game data fields or lookups in @dspws/catalog
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case / Motivation
+      description: Which game data field or lookup do you need and why?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Schema / API
+      description: Describe the requested fields or helper signatures.
+    validations:
+      required: true
