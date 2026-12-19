@@ -23,6 +23,8 @@ export interface BuildCategory {
   readonly slots: readonly BuildCategorySlot[];
 }
 
+/** Returns the native {@link BuildCategory} for a known category `id` (`1..9`). */
+export declare function getBuildCategory(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9): BuildCategory;
 /** Returns the native {@link BuildCategory} by category `id` (`1..9`), or `undefined` if absent. */
 export declare function getBuildCategory(id: number): BuildCategory | undefined;
 

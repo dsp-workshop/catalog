@@ -8,6 +8,10 @@
  * - Strict runtime immutability: every exported table, nested object, and precomputed index
  *   bucket is deep-frozen at module initialization (`freezeDeep` / `Object.freeze`) so callers
  *   can hold and share references safely without defensive copying.
+ * - Deterministic ordering: generated `ALL_*` tables and `BUILD_CATEGORIES` are pre-sorted by
+ *   ascending numeric ID (`itemId` for prefabs; `BuildCategory.order` for categories) so
+ *   collection getters return frozen singletons directly without runtime sorting and secondary
+ *   indices inherit deterministic iteration order.
  * - O(1) queries with dual overload ergonomics: primary lookups index directly into frozen
  *   ID-keyed records with typed overloads (known union ID -> non-nullable; arbitrary `number` ->
  *   `T | undefined` for untrusted or modded blueprint IDs). Secondary indices
@@ -57,6 +61,7 @@ import {
   ALL_RECIPES,
   type AssemblingMachineRecipeId,
   type ChemicalPlantRecipeId,
+  type FractionatorRecipeId,
   type LabRecipeId,
   type MiniatureParticleColliderRecipeId,
   type OilRefineryRecipeId,
@@ -114,6 +119,7 @@ export {
   type ChemicalPlantItemId,
   type ChemicalPlantRecipeId,
   type ConveyorBeltItemId,
+  type FractionatorRecipeId,
   GAME_VERSION,
   GRID_METRES,
   type GroundCombatDroneItemId,
@@ -138,9 +144,12 @@ export {
   ToneId,
 };
 
-// Precomputed O(1) reverse index covering both primary `modelIndex` and all `alternateModels`.
-// Because `ALL_PREFABS` is sorted by ascending `itemId`, keeping the first entry seen ensures
-// deterministic tie-breaking (lowest `itemId` wins) when multiple items share a `modelIndex`.
+// Precomputed O(1) reverse index mapping every primary and alternate `modelIndex` (e.g. Splitter
+// layouts 38/39/40) back to its owning primary `PrefabDesc` so blueprint buildings can be resolved
+// by model ID; variant-specific geometry is read from `prefab.alternateModels`. Because
+// `ALL_PREFABS` is sorted by ascending `itemId`, keeping the first entry seen deterministically
+// breaks shared-model ties (such as `Accumulator` 2206 vs `AccumulatorFull` 2207 on model 46)
+// in favor of the lowest `itemId`.
 const PREFAB_BY_MODEL_INDEX: ReadonlyMap<number, PrefabDesc> = (() => {
   const map = new Map<number, PrefabDesc>();
   for (const prefab of ALL_PREFABS) {
@@ -187,7 +196,9 @@ export function getItem(id: ItemId): ItemProto;
 /** Returns the native {@link ItemProto} for `id`, or `undefined` if unknown. */
 export function getItem(id: number): ItemProto | undefined;
 export function getItem(id: number): ItemProto | undefined {
-  return (ITEMS as Readonly<Record<number, ItemProto>>)[id];
+  return typeof id === "number" && Object.hasOwn(ITEMS, id)
+    ? (ITEMS as Readonly<Record<number, ItemProto>>)[id]
+    : undefined;
 }
 
 /** Returns all 175 native {@link ItemProto} entries ordered by ascending `id`. */
@@ -200,13 +211,17 @@ export function getPrefab(itemId: PrefabItemId): PrefabDesc;
 /** Returns the native {@link PrefabDesc} for `itemId`, or `undefined` if none exists. */
 export function getPrefab(itemId: number): PrefabDesc | undefined;
 export function getPrefab(itemId: number): PrefabDesc | undefined {
-  return (PREFABS as Readonly<Record<number, PrefabDesc>>)[itemId];
+  return typeof itemId === "number" && Object.hasOwn(PREFABS, itemId)
+    ? (PREFABS as Readonly<Record<number, PrefabDesc>>)[itemId]
+    : undefined;
 }
 
 /**
- * Returns the native {@link PrefabDesc} matching a primary or alternate `modelIndex`,
- * or `undefined` if unknown. When multiple items share a `modelIndex` (such as `Accumulator`
- * and `AccumulatorFull` sharing model `46`), returns the entry with the lowest `itemId`.
+ * Returns the owning primary {@link PrefabDesc} matching a primary or alternate `modelIndex`,
+ * or `undefined` if unknown. For multi-model buildings (such as Splitter `38`/`39`/`40`),
+ * variant-specific ports and colliders live in `prefab.alternateModels`. When multiple items
+ * share a `modelIndex` (such as `Accumulator` and `AccumulatorFull` sharing model `46`),
+ * returns the entry with the lowest `itemId`.
  */
 export function getPrefabByModelIndex(modelIndex: number): PrefabDesc | undefined {
   return PREFAB_BY_MODEL_INDEX.get(modelIndex);
@@ -222,7 +237,9 @@ export function getRecipe(id: RecipeId): RecipeProto;
 /** Returns the native {@link RecipeProto} for `id`, or `undefined` if unknown. */
 export function getRecipe(id: number): RecipeProto | undefined;
 export function getRecipe(id: number): RecipeProto | undefined {
-  return (RECIPES as Readonly<Record<number, RecipeProto>>)[id];
+  return typeof id === "number" && Object.hasOwn(RECIPES, id)
+    ? (RECIPES as Readonly<Record<number, RecipeProto>>)[id]
+    : undefined;
 }
 
 /** Returns all 162 native {@link RecipeProto} entries ordered by ascending `id`. */
@@ -231,8 +248,11 @@ export function getRecipes(): readonly RecipeProto[] {
 }
 
 /** Returns all native {@link RecipeProto} entries matching `type`, ordered by ascending `id`. */
-export function getRecipesByType(type: RecipeType): readonly RecipeProto[] {
-  return RECIPES_BY_TYPE.get(type) ?? EMPTY_RECIPES;
+export function getRecipesByType(type: RecipeType): readonly RecipeProto[];
+/** Returns all native {@link RecipeProto} entries matching `type`, or an empty array if unknown. */
+export function getRecipesByType(type: number): readonly RecipeProto[];
+export function getRecipesByType(type: number): readonly RecipeProto[] {
+  return RECIPES_BY_TYPE.get(type as RecipeType) ?? EMPTY_RECIPES;
 }
 
 /** Returns the native {@link SignalIconProto} for a known {@link SignalIconId}. */
@@ -240,7 +260,9 @@ export function getSignalIcon(id: SignalIconId): SignalIconProto;
 /** Returns the native {@link SignalIconProto} for `id`, or `undefined` if unknown. */
 export function getSignalIcon(id: number): SignalIconProto | undefined;
 export function getSignalIcon(id: number): SignalIconProto | undefined {
-  return (SIGNAL_ICONS as Readonly<Record<number, SignalIconProto>>)[id];
+  return typeof id === "number" && Object.hasOwn(SIGNAL_ICONS, id)
+    ? (SIGNAL_ICONS as Readonly<Record<number, SignalIconProto>>)[id]
+    : undefined;
 }
 
 /** Returns all 706 native {@link SignalIconProto} entries ordered by ascending `id`. */
@@ -253,7 +275,9 @@ export function getTone(id: ToneId): ToneProto;
 /** Returns the native {@link ToneProto} for `id`, or `undefined` if unknown. */
 export function getTone(id: number): ToneProto | undefined;
 export function getTone(id: number): ToneProto | undefined {
-  return (TONES as Readonly<Record<number, ToneProto>>)[id];
+  return typeof id === "number" && Object.hasOwn(TONES, id)
+    ? (TONES as Readonly<Record<number, ToneProto>>)[id]
+    : undefined;
 }
 
 /** Returns all 24 native {@link ToneProto} entries ordered by ascending `id`. */
@@ -261,15 +285,23 @@ export function getTones(): readonly ToneProto[] {
   return ALL_TONES;
 }
 
+/** Returns the 8-digit RGBA hex string for a known {@link StandardPaletteColor}. */
+export function getPaletteColor(index: StandardPaletteColor): string;
 /** Returns the 8-digit RGBA hex string at palette `index` (`0..255`), or `undefined` if out of range. */
+export function getPaletteColor(index: number): string | undefined;
 export function getPaletteColor(index: number): string | undefined {
+  // Reject floats, NaN, and out-of-bounds indices explicitly because JS array indexing would
+  // otherwise coerce or silently accept non-integer keys.
   if (!Number.isInteger(index) || index < 0 || index >= PALETTE_COLORS.length) {
     return undefined;
   }
   return PALETTE_COLORS[index];
 }
 
+/** Returns the native {@link BuildCategory} for a known category `id` (`1..9`). */
+export function getBuildCategory(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9): BuildCategory;
 /** Returns the native {@link BuildCategory} by category `id` (`1..9`), or `undefined` if absent. */
+export function getBuildCategory(id: number): BuildCategory | undefined;
 export function getBuildCategory(id: number): BuildCategory | undefined {
   return CATEGORY_BY_ID.get(id);
 }

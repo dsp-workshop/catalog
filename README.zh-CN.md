@@ -10,9 +10,9 @@
 
 全部数据严格对齐《戴森球计划》 **`0.10.35.29659`**，运行时深度冻结（不可变），并保持游戏原版单位与坐标系（Unity Y 轴朝上、米制、60 Hz Tick、每 Tick 原始能量）：
 
-- **物品（`175` 项）**：`ItemId`、`PrefabItemId`、同族升级链物品联合类型（传送带、分拣器、制造台、熔炉、化工厂、研究站、地面战斗无人机）、`getItem(id)`、`getItems()`。
-- **建筑预制体（`61` 项）**：原生 `PrefabDesc`，包含碰撞体（`buildColliders`）、带口（`ports`）、分拣器槽位（`slots`）、附属挂接区、陆地/水域检测点、堆叠接口、四向分流器多形态模型（`38`–`40`）、拖拽连铺参数以及按功能拆分的强类型子系统描述（`power`、`belt`、`inserter`、`assembler`、`lab`、`fractionator`、`monitor`、`storage`、`tank`、`dispenser`、`station`、`miner`、`ejector`、`silo`、`turret`、`beacon`、`fieldGenerator`、`battleBase`、`marker`），提供 `getPrefab(itemId)`、`getPrefabByModelIndex(modelIndex)`、`getPrefabs()`。
-- **配方（`162` 项）**：`RecipeType`、`RecipeId`、按制造设施收窄的配方联合类型、`getRecipe(id)`、`getRecipes()`、`getRecipesByType(type)`。
+- **物品（`175` 项）**：`ItemId`、`PrefabItemId`、同族升级链物品联合类型（`ConveyorBeltItemId`、`SorterItemId`、`AssemblingMachineItemId`、`SmelterItemId`、`ChemicalPlantItemId`、`LabItemId`、`GroundCombatDroneItemId`）、`getItem(id)`、`getItems()`。
+- **建筑预制体（`61` 项）**：原生 `PrefabDesc`，包含碰撞体（`buildColliders`）、带口（`portPoses`）、分拣器槽位（`slotPoses`）、附属挂接区（`addonAreaPoses`、`addonAreaColPoses`、`addonAreaSize`）、陆地/水域检测点、堆叠接口、四向分流器多形态模型（`38`–`40`，见 `alternateModels`）、拖拽连铺参数以及按功能拆分的强类型子系统描述（`power`、`belt`、`inserter`、`assembler`、`lab`、`fractionator`、`monitor`、`storage`、`tank`、`dispenser`、`station`、`miner`、`ejector`、`silo`、`turret`、`beacon`、`fieldGenerator`、`battleBase`、`marker`），提供 `getPrefab(itemId)`、`getPrefabByModelIndex(modelIndex)`、`getPrefabs()`。
+- **配方（`162` 项）**：`RecipeType`、`RecipeId`、按制造设施收窄的配方联合类型（`AssemblingMachineRecipeId`、`SmelterRecipeId`、`ChemicalPlantRecipeId`、`OilRefineryRecipeId`、`MiniatureParticleColliderRecipeId`、`FractionatorRecipeId`、`LabRecipeId`）、`getRecipe(id)`、`getRecipes()`、`getRecipesByType(type)`。
 - **信号图标（`706` 项）**：`SignalIconId`、`SignalIconCategory`、`getSignalIcon(id)`、`getSignalIcons()`。
 - **外观数据（`24` 种音色、`256` 色调色板）**：`ToneId`、`StandardPaletteColor`、`PALETTE_COLORS`、`STANDARD_PALETTE_INDICES`、`getTone(id)`、`getTones()`、`getPaletteColor(index)`。
 - **建造栏（`9` 个分类）**：`getBuildCategory(id)`、`getBuildCategories()`。
@@ -44,7 +44,8 @@ console.log("对齐游戏版本：", GAME_VERSION);
 
 const smelterItem = getItem(ItemId.ArcSmelter);
 const smelterPrefab = getPrefab(ItemId.ArcSmelter);
-const splitterLayoutB = getPrefabByModelIndex(39);
+const splitter = getPrefabByModelIndex(39);
+const splitterLayoutB = splitter?.alternateModels.find((m) => m.modelIndex === 39);
 const ironRecipe = getRecipe(RecipeId.IronIngot);
 const smeltRecipes = getRecipesByType(RecipeType.Smelt);
 const categories = getBuildCategories();
@@ -59,7 +60,7 @@ const categories = getBuildCategories();
 
 ## 详细文档与 Agent Skill
 
-- [数据模型与原生游戏单位说明](./docs/data-model.zh-CN.md)：Unity Y-up 坐标、60 Hz Tick、能量与货速换算、`PrefabDesc` 子系统及多形态模型索引规则。
+- [数据模型、不变量与原生游戏单位说明](./docs/data-model.zh-CN.md)：Unity Y-up 坐标、60 Hz Tick、能量与货速换算、原版数据保真原则、`PrefabDesc` 子系统、多形态模型反查语义、不变量与原生数据细节。
 - [AI Agent Skill（`SKILL.md`）](./skills/dspws-catalog/SKILL.md)：供 AI 编程助手快速正确查询 `@dspws/catalog` 的精炼指南。
 
 ## 开发与校验
@@ -69,6 +70,8 @@ pnpm install
 pnpm build
 pnpm check
 ```
+
+`pnpm check` 依次执行 TypeScript 类型检查、Biome 格式与代码规范检查、公开 API 契约门禁（`check:spec`）与 Vitest 测试套件。
 
 ## 开源协议与免责声明
 

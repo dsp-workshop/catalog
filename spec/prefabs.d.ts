@@ -38,7 +38,7 @@ export interface PrefabPowerSpec {
   readonly useFuelPerTick: number;
   /** Accepted fuel type bitmask (`0` if none). */
   readonly fuelMask: number;
-  /** Catalyst item ID (for example Graviton Lens on Ray Receiver), if any. */
+  /** Native `PrefabDesc.powerCatalystId` item ID when non-zero (`undefined` across all 61 ground prefabs in `0.10.35.29659`). */
   readonly catalystId?: ItemId;
   /** Output product item ID (for example Critical Photon on Ray Receiver), if any. */
   readonly productId?: ItemId;
@@ -80,7 +80,7 @@ export interface PrefabBeltSpec {
 export interface PrefabInserterSpec {
   /** Native inserter tier (`1..4`). */
   readonly grade: number;
-  /** Native single-trip ticks per grid (`inserterSTT`). */
+  /** Native single-trip time per grid (`inserterSTT`), scaled by `10000`. */
   readonly stt: number;
   /** Native transfer delay in ticks. */
   readonly delay: number;
@@ -102,7 +102,7 @@ export interface PrefabAssemblerSpec {
 export interface PrefabLabSpec {
   /** Matrix production speed scaled by `10000` (`10000` = `1.0x`). */
   readonly assembleSpeed: number;
-  /** Hash research speed multiplier. */
+  /** Hash research speed multiplier (`1` on both `MatrixLab` and `SelfEvolutionLab`; the 3× speedup of `SelfEvolutionLab` comes from `assembleSpeed`). */
   readonly researchSpeed: number;
 }
 
@@ -152,9 +152,9 @@ export interface PrefabStationSpec {
 
 /** Native mining / pumping / oil extraction fields on `PrefabDesc`. */
 export interface PrefabMinerSpec {
-  /** Native `EMinerType` value (`1` = Vein, `2` = Oil, `3` = Water). */
+  /** Native `EMinerType` value (`1` = Water, `2` = Vein, `3` = Oil). */
   readonly type: number;
-  /** Base extraction period in ticks. */
+  /** Base extraction period scaled by `10000` (native integer). */
   readonly period: number;
   readonly isVeinMiner: boolean;
   readonly isOilMiner: boolean;
@@ -182,8 +182,11 @@ export interface PrefabTurretSpec {
   readonly ammoType: number;
   /** Native `VSLayerMask` bitmask of targetable altitude layers. */
   readonly vsCaps: number;
+  /** Native rate-of-fire timing value scaled by `10000`. */
   readonly rof: number;
+  /** Native round interval scaled by `10000`. */
   readonly roundInterval: number;
+  /** Native muzzle interval scaled by `10000`. */
   readonly muzzleInterval: number;
   readonly muzzleCount: number;
   readonly minAttackRange: number;
@@ -234,7 +237,7 @@ export interface PrefabDesc {
   readonly modelIndex: number;
   /** Number of consecutive model indices belonging to this building (`3` for Splitter, `1` otherwise). */
   readonly modelCount: number;
-  /** Alternate model geometry descriptors for multi-model buildings (empty when single-model). */
+  /** Model geometry descriptors for multi-model buildings, including the primary model entry (e.g., Splitter `[38, 39, 40]`; empty when single-model). */
   readonly alternateModels: readonly AlternateModelSpec[];
 
   /** Whether this prefab defines a build collider. */
@@ -251,11 +254,11 @@ export interface PrefabDesc {
   readonly slotPoses: readonly LocalPose[];
   /** Native `EAddonType` (`0` = None, `1` = Belt, `2` = Storage). */
   readonly addonType: number;
-  /** Belt addon attachment poses in metres. */
+  /** Addon attachment poses in metres (covers belt addons `addonType: 1` and storage addons such as `LogisticsDistributor`, `addonType: 2`). */
   readonly addonAreaPoses: readonly LocalPose[];
-  /** Belt addon collision-exemption poses in metres. */
+  /** Addon collision-exemption poses in metres (belt and storage addons). */
   readonly addonAreaColPoses: readonly LocalPose[];
-  /** Belt addon detection extents in metres. */
+  /** Addon detection extents in metres (belt and storage addons). */
   readonly addonAreaSize: readonly Vector3[];
   /** Ground-support land check points in metres. */
   readonly landPoints: readonly Vector3[];
@@ -263,7 +266,7 @@ export interface PrefabDesc {
   readonly landOffset: number;
   /** Whether placement over liquid terrain is allowed. */
   readonly allowBuildInWater: boolean;
-  /** Water intake sampling points in metres (non-empty on Water Pump). */
+  /** Liquid intake sampling points in metres (non-empty on Water Pump and Geothermal Power Station for lava placement checks). */
   readonly waterPoints: readonly Vector3[];
   /** Accepted liquid identifiers (for example `[1000, 1116]` for Water/Sulfuric Acid, `[-1]` for Lava). */
   readonly waterTypes: readonly number[];
@@ -332,9 +335,13 @@ export declare function getPrefab(itemId: PrefabItemId): PrefabDesc;
 export declare function getPrefab(itemId: number): PrefabDesc | undefined;
 
 /**
- * Returns the native {@link PrefabDesc} matching a primary or alternate `modelIndex`,
- * or `undefined` if unknown. When multiple items share a `modelIndex` (such as `Accumulator`
- * and `AccumulatorFull` sharing model `46`), returns the entry with the lowest `itemId`.
+ * Returns the owning primary {@link PrefabDesc} matching a primary or alternate `modelIndex`,
+ * or `undefined` if unknown.
+ *
+ * For multi-model buildings (such as Splitter `38`/`39`/`40`), top-level `portPoses` and
+ * `buildColliders` belong to the primary model; read variant-specific ports and colliders from
+ * `prefab.alternateModels`. When multiple items share a `modelIndex` (such as `Accumulator` and
+ * `AccumulatorFull` sharing model `46`), returns the entry with the lowest `itemId`.
  */
 export declare function getPrefabByModelIndex(modelIndex: number): PrefabDesc | undefined;
 

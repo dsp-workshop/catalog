@@ -28,7 +28,8 @@ import {
 
 const item = getItem(ItemId.ArcSmelter);
 const prefab = getPrefab(ItemId.ArcSmelter);
-const splitterB = getPrefabByModelIndex(39); // Layout B alternate model (38=A, 39=B, 40=C)
+const splitter = getPrefabByModelIndex(39); // Owning primary Splitter PrefabDesc (38=A, 39=B, 40=C)
+const splitterB = splitter?.alternateModels.find((m) => m.modelIndex === 39); // Layout B ports & colliders
 const smeltRecipes = getRecipesByType(RecipeType.Smelt);
 void GAME_VERSION, getBuildCategories, getPaletteColor, getRecipe(RecipeId.IronIngot), getSignalIcon, getTone, item, prefab, splitterB, smeltRecipes;
 ```
@@ -40,11 +41,11 @@ void GAME_VERSION, getBuildCategories, getPaletteColor, getRecipe(RecipeId.IronI
    - Timings are in **60 Hz ticks** (`recipe.timeSpend / 60` = seconds).
    - Assembler speed uses `10000` = `1.0×` fixed-point scale.
    - Energy values are joules per tick (`× 60` = watts).
-2. **`getPrefab(itemId)` vs `getPrefabByModelIndex(modelIndex)`**: Always use `getPrefabByModelIndex` when handling multi-model buildings (notably Splitters with `modelIndex` `38`, `39`, `40`) so you get the exact layout's ports and colliders.
+2. **`getPrefab(itemId)` vs `getPrefabByModelIndex(modelIndex)`**: `getPrefabByModelIndex(modelIndex)` resolves any primary or alternate `modelIndex` back to the owning primary `PrefabDesc` (whose top-level `portPoses`/`buildColliders` belong to the primary model, e.g. Splitter Layout A `38`). For Splitter Layout B (`39`) or C (`40`) ports and colliders, always look up `prefab.alternateModels.find((m) => m.modelIndex === modelIndex)`.
 3. **Deeply frozen immutable data**: Every returned object and array is frozen at runtime. Do not mutate returned objects or arrays; share references freely without cloning.
-4. **Dual overloads**: Passing a known union member (`ItemId`, `PrefabItemId`, `RecipeId`, `SignalIconId`, `ToneId`) returns a non-nullable prototype; passing an arbitrary `number` returns `Proto | undefined`.
+4. **Overload symmetry**: Passing a known union member (`ItemId`, `PrefabItemId`, `RecipeId`, `SignalIconId`, `ToneId`, `StandardPaletteColor`, or build category `1..9`) returns a non-nullable prototype or hex string (`getPaletteColor(StandardPaletteColor): string`, `getBuildCategory(1..9): BuildCategory`); passing an arbitrary `number` returns `T | undefined`. `getRecipesByType(RecipeType | number)` always returns a `readonly RecipeProto[]` (a shared frozen empty array for unknown numeric types).
 
 ## Reference Docs
 
 - Exact TypeScript contract: `spec/index.d.ts`
-- Units, coordinates, and `PrefabDesc` subsystems: `docs/data-model.md`
+- Units, coordinates, `PrefabDesc` subsystems, invariants, and native DSP quirks: `docs/data-model.md`

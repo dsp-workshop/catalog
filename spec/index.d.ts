@@ -77,6 +77,7 @@ export {
 export {
   type AssemblingMachineRecipeId,
   type ChemicalPlantRecipeId,
+  type FractionatorRecipeId,
   getRecipe,
   getRecipes,
   getRecipesByType,

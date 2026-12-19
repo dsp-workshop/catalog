@@ -357,6 +357,9 @@ export type MiniatureParticleColliderRecipeId =
   | typeof RecipeId.MassEnergyStorage
   | typeof RecipeId.StrangeMatter;
 
+/** Union of fractionator recipe identifiers. */
+export type FractionatorRecipeId = typeof RecipeId.DeuteriumFractionation;
+
 /** Union of matrix lab recipe identifiers. */
 export type LabRecipeId =
   | typeof RecipeId.ElectromagneticMatrix
@@ -404,3 +407,5 @@ export declare function getRecipes(): readonly RecipeProto[];
 
 /** Returns all native {@link RecipeProto} entries matching `type`, ordered by ascending `id`. */
 export declare function getRecipesByType(type: RecipeType): readonly RecipeProto[];
+/** Returns all native {@link RecipeProto} entries matching `type`, or an empty array if unknown. */
+export declare function getRecipesByType(type: number): readonly RecipeProto[];

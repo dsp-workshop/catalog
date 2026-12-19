@@ -358,6 +358,8 @@ export type MiniatureParticleColliderRecipeId =
   | typeof RecipeId.MassEnergyStorage
   | typeof RecipeId.StrangeMatter;
 
+export type FractionatorRecipeId = typeof RecipeId.DeuteriumFractionation;
+
 export type LabRecipeId =
   | typeof RecipeId.ElectromagneticMatrix
   | typeof RecipeId.EnergyMatrix

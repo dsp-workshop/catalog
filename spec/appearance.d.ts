@@ -72,7 +72,7 @@ export declare const StandardPaletteColor: {
 /** Union of standard palette swatch indices. */
 export type StandardPaletteColor = (typeof StandardPaletteColor)[keyof typeof StandardPaletteColor];
 
-/** Full 256-entry native DSP palette as uppercase 8-digit RGBA hex strings (for example `"FF3838FF"`). */
+/** Full 256-entry native DSP palette as uppercase 8-digit RGBA hex strings (for example `"FF342DFF"`). */
 export declare const PALETTE_COLORS: readonly string[];
 
 /** Ordered list of the 25 standard swatch indices in {@link PALETTE_COLORS}. */
@@ -86,5 +86,7 @@ export declare function getTone(id: number): ToneProto | undefined;
 /** Returns all 24 native {@link ToneProto} entries ordered by ascending `id`. */
 export declare function getTones(): readonly ToneProto[];
 
+/** Returns the 8-digit RGBA hex string for a known {@link StandardPaletteColor}. */
+export declare function getPaletteColor(index: StandardPaletteColor): string;
 /** Returns the 8-digit RGBA hex string at palette `index` (`0..255`), or `undefined` if out of range. */
 export declare function getPaletteColor(index: number): string | undefined;

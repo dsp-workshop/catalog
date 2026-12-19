@@ -1,5 +1,6 @@
 import {
   CARGO_TABLES,
+  type FractionatorRecipeId,
   GAME_VERSION,
   GRID_METRES,
   getBuildCategories,
@@ -124,8 +125,11 @@ describe("@dspws/catalog", () => {
     expect(getRecipesByType(RecipeType.Assemble)).toHaveLength(126);
     expect(getRecipesByType(RecipeType.Particle)).toHaveLength(3);
     expect(getRecipesByType(RecipeType.Fractionate)).toHaveLength(1);
+    const fracRecipeId: FractionatorRecipeId = RecipeId.DeuteriumFractionation;
+    expect(getRecipe(fracRecipeId).type).toBe(RecipeType.Fractionate);
     expect(getRecipesByType(RecipeType.Research)).toHaveLength(6);
     expect(getRecipesByType(RecipeType.None)).toEqual([]);
+    expect(getRecipesByType(999)).toEqual([]);
 
     const ironRecipe = getRecipe(RecipeId.IronIngot);
     expect(ironRecipe.type).toBe(RecipeType.Smelt);
@@ -149,14 +153,25 @@ describe("@dspws/catalog", () => {
 
     expect(PALETTE_COLORS).toHaveLength(256);
     expect(STANDARD_PALETTE_INDICES).toHaveLength(25);
-    expect(getPaletteColor(StandardPaletteColor.Red)).toBe("FF342DFF");
+    const redHex: string = getPaletteColor(StandardPaletteColor.Red);
+    expect(redHex).toBe("FF342DFF");
     expect(getPaletteColor(-1)).toBeUndefined();
     expect(getPaletteColor(256)).toBeUndefined();
     expect(getPaletteColor(1.5)).toBeUndefined();
 
     const categories = getBuildCategories();
     expect(categories).toHaveLength(9);
-    expect(getBuildCategory(1)?.slots[0]?.itemId).toBe(ItemId.TeslaTower);
+    const powerCategory = getBuildCategory(1);
+    expect(powerCategory.slots[0]?.itemId).toBe(ItemId.TeslaTower);
     expect(getBuildCategory(99)).toBeUndefined();
+
+    // Reject Object.prototype keys and non-number coercions across all primary lookup helpers
+    for (const badKey of ["toString", "__proto__", "valueOf", "1000", [1000]]) {
+      expect(getItem(badKey as unknown as number)).toBeUndefined();
+      expect(getPrefab(badKey as unknown as number)).toBeUndefined();
+      expect(getRecipe(badKey as unknown as number)).toBeUndefined();
+      expect(getSignalIcon(badKey as unknown as number)).toBeUndefined();
+      expect(getTone(badKey as unknown as number)).toBeUndefined();
+    }
   });
 });
