@@ -11,7 +11,9 @@ Part of the [DSP Workshop](https://dspws.net) open-source ecosystem ([`@dspws/bl
 All data is aligned with *Dyson Sphere Program* **`0.10.35.29659`**, deeply frozen at runtime, and preserved in native game units and coordinates (Unity Y-up metres, 60 Hz ticks, raw energy per tick):
 
 - **Items (`175`)**: `ItemId`, `PrefabItemId`, upgrade-chain item unions (`ConveyorBeltItemId`, `SorterItemId`, `AssemblingMachineItemId`, `SmelterItemId`, `ChemicalPlantItemId`, `LabItemId`, `GroundCombatDroneItemId`), `getItem(id)`, `getItems()`.
-- **Prefabs (`61`)**: Native `PrefabDesc` including colliders (`buildColliders`), conveyor ports (`portPoses`), sorter slots (`slotPoses`), addon attachment areas (`addonAreaPoses`, `addonAreaColPoses`, `addonAreaSize`), land/water points, stacking joints, multi-model variants (Splitter layouts `A`/`B`/`C` models `38`–`40` via `alternateModels`), drag-build metadata, and typed subsystem descriptors (`power`, `belt`, `inserter`, `assembler`, `lab`, `fractionator`, `monitor`, `storage`, `tank`, `dispenser`, `station`, `miner`, `ejector`, `silo`, `turret`, `beacon`, `fieldGenerator`, `battleBase`, `marker`), via `getPrefab(itemId)`, `getPrefabByModelIndex(modelIndex)`, `getPrefabs()`.
+- **Prefabs (`61`)**: Native `PrefabDesc` records with colliders (`buildColliders`), conveyor ports (`portPoses`), sorter slots (`slotPoses`), addon attachment areas (`addonAreaPoses`, `addonAreaColPoses`, `addonAreaSize`), land/water points, stacking joints, and drag-build metadata. Multi-model variants live in `alternateModels` (Splitter layouts `A`/`B`/`C`, models `38`–`40`).
+  - Optional typed subsystems: `power`, `belt`, `inserter`, `assembler`, `lab`, `fractionator`, `monitor`, `storage`, `tank`, `dispenser`, `station`, `miner`, `ejector`, `silo`, `turret`, `beacon`, `fieldGenerator`, `battleBase`, and `marker`.
+  - Lookups: `getPrefab(itemId)`, `getPrefabByModelIndex(modelIndex)`, and `getPrefabs()`.
 - **Recipes (`162`)**: `RecipeType`, `RecipeId`, facility-scoped recipe unions (`AssemblingMachineRecipeId`, `SmelterRecipeId`, `ChemicalPlantRecipeId`, `OilRefineryRecipeId`, `MiniatureParticleColliderRecipeId`, `FractionatorRecipeId`, `LabRecipeId`), `getRecipe(id)`, `getRecipes()`, `getRecipesByType(type)`.
 - **Signal Icons (`706`)**: `SignalIconId`, `SignalIconCategory`, `getSignalIcon(id)`, `getSignalIcons()`.
 - **Appearance (`24` tones, `256` palette colors)**: `ToneId`, `StandardPaletteColor`, `PALETTE_COLORS`, `STANDARD_PALETTE_INDICES`, `getTone(id)`, `getTones()`, `getPaletteColor(index)`.
@@ -53,15 +55,15 @@ const categories = getBuildCategories();
 
 ## Design Guarantees
 
-- **Zero runtime dependencies**: Compiled under `"types": []` with pure ES2024 built-ins; runs identically in Node.js (`>=22`), browsers, and Web Workers.
-- **Immutable runtime tables**: All exported arrays and records are deep-frozen so callers can share catalog references safely without defensive copying.
-- **`O(1)` indexed lookups**: `getItem`, `getPrefab`, `getPrefabByModelIndex`, `getRecipe`, `getRecipesByType`, `getSignalIcon`, `getTone`, `getPaletteColor`, and `getBuildCategory` resolve directly through prebuilt `Map`/array tables.
-- **Strict API contract**: Public exports are verified bidirectionally against [spec/index.d.ts](./spec/index.d.ts).
+- Compiled under `"types": []` with pure ES2024 built-ins and zero runtime dependencies; runs identically in Node.js (`>=22`), browsers, and Web Workers.
+- Exported arrays and records are deeply frozen at runtime, so callers can share catalog references directly without copying.
+- `getItem`, `getPrefab`, `getPrefabByModelIndex`, `getRecipe`, `getRecipesByType`, `getSignalIcon`, `getTone`, `getPaletteColor`, and `getBuildCategory` run in `O(1)` against prebuilt `Map` and array tables.
+- Public exports are verified bidirectionally against [spec/index.d.ts](./spec/index.d.ts).
 
 ## Documentation & Agent Skill
 
-- [Data Model, Invariants & Native Game Units](./docs/data-model.md) — Unity Y-up metres, 60 Hz ticks, fixed-point speed/energy units, verbatim game-data fidelity, `PrefabDesc` subsystems, multi-model lookup rules, tie-breaking invariants, and native DSP quirks.
-- [Agent Skill (`SKILL.md`)](./skills/dspws-catalog/SKILL.md) — Concise reference for AI coding agents querying `@dspws/catalog` (installable via `npx skills add dsp-workshop/catalog`).
+- [Data Model, Invariants & Native Game Units](./docs/data-model.md): Unity Y-up metres, 60 Hz ticks, fixed-point speed/energy units, verbatim game-data fidelity, `PrefabDesc` subsystems, multi-model lookup rules, tie-breaking invariants, and native DSP quirks.
+- [Agent Skill (`SKILL.md`)](./skills/dspws-catalog/SKILL.md): Concise reference for AI coding agents querying `@dspws/catalog` (installable via `npx skills add dsp-workshop/catalog`).
 
 ## Development
 

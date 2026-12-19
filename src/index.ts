@@ -12,10 +12,10 @@
  *   ascending numeric ID (`itemId` for prefabs; `BuildCategory.order` for categories) so
  *   collection getters return frozen singletons directly without runtime sorting and secondary
  *   indices inherit deterministic iteration order.
- * - O(1) queries with dual overload ergonomics: primary lookups index directly into frozen
- *   ID-keyed records with typed overloads (known union ID -> non-nullable; arbitrary `number` ->
- *   `T | undefined` for untrusted or modded blueprint IDs). Secondary indices
- *   (`PREFAB_BY_MODEL_INDEX`, `RECIPES_BY_TYPE`, `CATEGORY_BY_ID`) are built once at module load.
+ * - O(1) queries with typed overloads: primary lookups index directly into frozen ID-keyed
+ *   records (known union ID -> non-nullable; arbitrary `number` -> `T | undefined` for untrusted
+ *   or modded blueprint IDs). Secondary indices (`PREFAB_BY_MODEL_INDEX`, `RECIPES_BY_TYPE`,
+ *   `CATEGORY_BY_ID`) are built once at module load.
  */
 
 import type {

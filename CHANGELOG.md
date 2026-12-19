@@ -15,6 +15,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `61` building prefabs (`PrefabDesc` with colliders, ports, slots, addon areas, land/water points, stacking joints, alternate splitter models, and subsystem descriptors, via `getPrefab`, `getPrefabByModelIndex`, `getPrefabs`).
   - `162` recipes (`RecipeId`, `RecipeType`, facility-scoped recipe unions including `FractionatorRecipeId`, `getRecipe`, `getRecipes`, `getRecipesByType` accepting `RecipeType | number`).
   - `706` signal icons (`SignalIconId`, `SignalIconCategory`, `getSignalIcon`, `getSignalIcons`).
-  - `24` speaker tones, `256` palette colors, and `9` build menu categories (`ToneId`, `StandardPaletteColor`, `PALETTE_COLORS`, `STANDARD_PALETTE_INDICES`, `getTone`, `getTones`, `getPaletteColor`, `getBuildCategory`, `getBuildCategories` — with non-nullable overloads for `StandardPaletteColor` and category IDs `1..9`).
+  - `24` speaker tones, `256` palette colors, and `9` build menu categories (`ToneId`, `StandardPaletteColor`, `PALETTE_COLORS`, `STANDARD_PALETTE_INDICES`, `getTone`, `getTones`, `getPaletteColor`, `getBuildCategory`, `getBuildCategories`, with non-nullable overloads for `StandardPaletteColor` and category IDs `1..9`).
   - Game constants and progression tables (`GAME_VERSION`, `GRID_METRES`, `LAYER_METRES`, `SURFACE_RADIUS`, `TECH_CAPS`, `CARGO_TABLES`).
 - Strict bidirectional API spec verification (`spec/index.d.ts`).
