@@ -61,7 +61,7 @@ const categories = getBuildCategories();
 ## Documentation & Agent Skill
 
 - [Data Model, Invariants & Native Game Units](./docs/data-model.md) — Unity Y-up metres, 60 Hz ticks, fixed-point speed/energy units, verbatim game-data fidelity, `PrefabDesc` subsystems, multi-model lookup rules, tie-breaking invariants, and native DSP quirks.
-- [Agent Skill (`SKILL.md`)](./skills/dspws-catalog/SKILL.md) — Concise reference for AI coding agents querying `@dspws/catalog`.
+- [Agent Skill (`SKILL.md`)](./skills/dspws-catalog/SKILL.md) — Concise reference for AI coding agents querying `@dspws/catalog` (installable via `npx skills add dsp-workshop/catalog`).
 
 ## Development
 

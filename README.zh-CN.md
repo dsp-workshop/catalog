@@ -61,7 +61,7 @@ const categories = getBuildCategories();
 ## 详细文档与 Agent Skill
 
 - [数据模型、不变量与原生游戏单位说明](./docs/data-model.zh-CN.md)：Unity Y-up 坐标、60 Hz Tick、能量与货速换算、原版数据保真原则、`PrefabDesc` 子系统、多形态模型反查语义、不变量与原生数据细节。
-- [AI Agent Skill（`SKILL.md`）](./skills/dspws-catalog/SKILL.md)：供 AI 编程助手快速正确查询 `@dspws/catalog` 的精炼指南。
+- [AI Agent Skill（`SKILL.md`）](./skills/dspws-catalog/SKILL.md)：供 AI 编程助手快速正确查询 `@dspws/catalog` 的精炼指南（可通过 `npx skills add dsp-workshop/catalog` 安装）。
 
 ## 开发与校验
 
