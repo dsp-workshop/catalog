@@ -1,19 +1,25 @@
 /**
- * Generated static catalog of all 162 native Dyson Sphere Program `RecipeProto` definitions
- * (`RecipeType`, `RecipeId`, machine-scoped recipe-ID unions, `RECIPES`, `ALL_RECIPES`) extracted
- * from game prototype data, with `timeSpend` in raw game ticks (60 ticks/second).
+ * Auto-generated from Dyson Sphere Program static game data — do not edit by hand.
+ *
+ * Static catalog of all 162 native `RecipeProto` definitions (`RecipeType`,
+ * `RecipeId`, facility recipe-ID unions, `RECIPES`, `ALL_RECIPES`), with `timeSpend` in raw
+ * game ticks (60 ticks/second).
  *
  * Invariants:
- * - All exported enums, dictionaries, and arrays are deeply frozen via `freezeDeep` at load time.
+ * - `/*#__PURE__*\/` annotations on `freezeDeep` / `Object.freeze` / `Object.values`
+ *   (paired with `"sideEffects": false`) are required so bundlers can tree-shake unused tables.
+ * - Exported public symbols and types must mirror `spec/recipes.d.ts` (`pnpm check:spec`).
  * - `RECIPES` provides O(1) lookup keyed by native numeric `RecipeId`.
- * - `ALL_RECIPES` is strictly ordered by ascending `id`, so `RecipeType` buckets built in
- *   `src/index.ts` automatically preserve ascending `id` order.
+ * - `ALL_RECIPES` inherits ascending numeric `id` order from ECMAScript non-negative
+ *   integer-key enumeration on `Object.values(RECIPES)`, so `RecipeType` buckets built in
+ *   `src/index.ts` preserve ascending `id` order.
  */
 
 import type { RecipeProto } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 
-export const RecipeType = freezeDeep({
+/** Native `ERecipeType` enum values. */
+export const RecipeType = /*#__PURE__*/ freezeDeep({
   None: 0,
   Smelt: 1,
   Chemical: 2,
@@ -25,9 +31,11 @@ export const RecipeType = freezeDeep({
   Fractionate: 8,
   Research: 15,
 } as const);
+/** Union of native {@link RecipeType} values. */
 export type RecipeType = (typeof RecipeType)[keyof typeof RecipeType];
 
-export const RecipeId = freezeDeep({
+/** Catalog of all 162 native DSP recipe identifiers. */
+export const RecipeId = /*#__PURE__*/ freezeDeep({
   IronIngot: 1,
   Magnet: 2,
   CopperIngot: 3,
@@ -191,8 +199,10 @@ export const RecipeId = freezeDeep({
   HoloBeacon: 161,
   DarkFogLens: 162,
 } as const);
+/** Union of all valid native recipe identifiers. */
 export type RecipeId = (typeof RecipeId)[keyof typeof RecipeId];
 
+/** Union of assembling machine recipe identifiers. */
 export type AssemblingMachineRecipeId =
   | typeof RecipeId.Gear
   | typeof RecipeId.MagneticCoil
@@ -321,6 +331,7 @@ export type AssemblingMachineRecipeId =
   | typeof RecipeId.HoloBeacon
   | typeof RecipeId.DarkFogLens;
 
+/** Union of smelter recipe identifiers. */
 export type SmelterRecipeId =
   | typeof RecipeId.IronIngot
   | typeof RecipeId.Magnet
@@ -337,6 +348,7 @@ export type SmelterRecipeId =
   | typeof RecipeId.TitaniumIngot
   | typeof RecipeId.TitaniumAlloy;
 
+/** Union of chemical plant recipe identifiers. */
 export type ChemicalPlantRecipeId =
   | typeof RecipeId.Plastic
   | typeof RecipeId.SulfuricAcid
@@ -348,18 +360,22 @@ export type ChemicalPlantRecipeId =
   | typeof RecipeId.ExplosiveUnit
   | typeof RecipeId.CrystalExplosiveUnit;
 
+/** Union of oil refinery recipe identifiers. */
 export type OilRefineryRecipeId =
   | typeof RecipeId.PlasmaRefining
   | typeof RecipeId.XRayCracking
   | typeof RecipeId.ReformedRefinement;
 
+/** Union of miniature particle collider recipe identifiers. */
 export type MiniatureParticleColliderRecipeId =
   | typeof RecipeId.Deuterium
   | typeof RecipeId.MassEnergyStorage
   | typeof RecipeId.StrangeMatter;
 
+/** Union of fractionator recipe identifiers. */
 export type FractionatorRecipeId = typeof RecipeId.DeuteriumFractionation;
 
+/** Union of matrix lab recipe identifiers. */
 export type LabRecipeId =
   | typeof RecipeId.ElectromagneticMatrix
   | typeof RecipeId.EnergyMatrix
@@ -368,7 +384,7 @@ export type LabRecipeId =
   | typeof RecipeId.UniverseMatrix
   | typeof RecipeId.GravityMatrix;
 
-export const RECIPES: Readonly<Record<RecipeId, RecipeProto>> = freezeDeep({
+export const RECIPES: Readonly<Record<RecipeId, RecipeProto>> = /*#__PURE__*/ freezeDeep({
   1: {
     id: 1,
     symbol: "IronIngot",
@@ -4587,4 +4603,6 @@ export const RECIPES: Readonly<Record<RecipeId, RecipeProto>> = freezeDeep({
   },
 }) as Readonly<Record<RecipeId, RecipeProto>>;
 
-export const ALL_RECIPES: readonly RecipeProto[] = Object.freeze(Object.values(RECIPES));
+export const ALL_RECIPES: readonly RecipeProto[] = /*#__PURE__*/ Object.freeze(
+  /*#__PURE__*/ Object.values(RECIPES),
+);

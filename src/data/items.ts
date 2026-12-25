@@ -1,17 +1,23 @@
 /**
- * Generated static catalog of all 175 native Dyson Sphere Program `ItemProto` definitions
- * (`ItemId`, category item-ID unions, `ITEMS`, `ALL_ITEMS`) extracted from game prototype data.
+ * Auto-generated from Dyson Sphere Program static game data — do not edit by hand.
+ *
+ * Static catalog of all 175 native `ItemProto` definitions (`ItemId`,
+ * category item-ID unions, `ITEMS`, `ALL_ITEMS`).
  *
  * Invariants:
- * - All exported dictionaries and arrays are deeply frozen via `freezeDeep` at module load time.
+ * - `/*#__PURE__*\/` annotations on `freezeDeep` / `Object.freeze` / `Object.values`
+ *   (paired with `"sideEffects": false`) are required so bundlers can tree-shake unused tables.
+ * - Exported public symbols and types must mirror `spec/items.d.ts` (`pnpm check:spec`).
  * - `ITEMS` provides O(1) lookup keyed by native numeric `ItemId`.
- * - `ALL_ITEMS` is strictly ordered by ascending `id`.
+ * - `ALL_ITEMS` inherits ascending numeric `id` order from ECMAScript non-negative integer-key
+ *   enumeration on `Object.values(ITEMS)`.
  */
 
 import type { ItemProto } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 
-export const ItemId = freezeDeep({
+/** Catalog of all native DSP item identifiers (`0.10.35.29659`). */
+export const ItemId = /*#__PURE__*/ freezeDeep({
   Water: 1000,
   IronOre: 1001,
   CopperOre: 1002,
@@ -188,8 +194,10 @@ export const ItemId = freezeDeep({
   GravityMatrix: 6005,
   UniverseMatrix: 6006,
 } as const);
+/** Union of all valid native item identifiers. */
 export type ItemId = (typeof ItemId)[keyof typeof ItemId];
 
+/** Union of all 61 native item identifiers that define a ground prefab descriptor. */
 export type PrefabItemId =
   | typeof ItemId.ConveyorBeltMkI
   | typeof ItemId.ConveyorBeltMkII
@@ -253,38 +261,45 @@ export type PrefabItemId =
   | typeof ItemId.BattlefieldAnalysisBase
   | typeof ItemId.SRPlasmaTurret;
 
+/** Conveyor belt item identifiers supporting in-place model upgrades. */
 export type ConveyorBeltItemId =
   | typeof ItemId.ConveyorBeltMkI
   | typeof ItemId.ConveyorBeltMkII
   | typeof ItemId.ConveyorBeltMkIII;
 
+/** Sorter item identifiers supporting in-place model upgrades. */
 export type SorterItemId =
   | typeof ItemId.SorterMkI
   | typeof ItemId.SorterMkII
   | typeof ItemId.SorterMkIII
   | typeof ItemId.PileSorter;
 
+/** Assembling machine item identifiers supporting in-place model upgrades. */
 export type AssemblingMachineItemId =
   | typeof ItemId.AssemblingMachineMkI
   | typeof ItemId.AssemblingMachineMkII
   | typeof ItemId.AssemblingMachineMkIII
   | typeof ItemId.ReComposingAssembler;
 
+/** Smelter item identifiers supporting in-place model upgrades. */
 export type SmelterItemId =
   | typeof ItemId.ArcSmelter
   | typeof ItemId.PlaneSmelter
   | typeof ItemId.NegentropySmelter;
 
+/** Chemical plant item identifiers supporting in-place model upgrades. */
 export type ChemicalPlantItemId = typeof ItemId.ChemicalPlant | typeof ItemId.QuantumChemicalPlant;
 
+/** Matrix lab item identifiers supporting in-place model upgrades. */
 export type LabItemId = typeof ItemId.MatrixLab | typeof ItemId.SelfEvolutionLab;
 
+/** Ground combat drone item identifiers deployable by a Battlefield Analysis Base. */
 export type GroundCombatDroneItemId =
   | typeof ItemId.Prototype
   | typeof ItemId.PrecisionDrone
   | typeof ItemId.AttackDrone;
 
-export const ITEMS: Readonly<Record<ItemId, ItemProto>> = freezeDeep({
+export const ITEMS: Readonly<Record<ItemId, ItemProto>> = /*#__PURE__*/ freezeDeep({
   "1000": {
     id: 1000,
     symbol: "Water",
@@ -6237,4 +6252,6 @@ export const ITEMS: Readonly<Record<ItemId, ItemProto>> = freezeDeep({
   },
 }) as Readonly<Record<ItemId, ItemProto>>;
 
-export const ALL_ITEMS: readonly ItemProto[] = Object.freeze(Object.values(ITEMS));
+export const ALL_ITEMS: readonly ItemProto[] = /*#__PURE__*/ Object.freeze(
+  /*#__PURE__*/ Object.values(ITEMS),
+);

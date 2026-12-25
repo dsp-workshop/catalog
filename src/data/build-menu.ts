@@ -1,17 +1,20 @@
 /**
- * Generated static catalog of native Dyson Sphere Program build-bar categories (`BUILD_CATEGORIES`,
- * tabs `1..9`) and their hotkey item slots extracted from game UI definitions.
+ * Auto-generated from Dyson Sphere Program static game data — do not edit by hand.
+ *
+ * Static catalog of native build-bar categories (`BUILD_CATEGORIES`, tabs `1..9`) and their
+ * hotkey item slots.
  *
  * Invariants:
- * - Deeply frozen via `freezeDeep` at module load time; safe to share without cloning.
- * - Ordered by `BuildCategory.order` with unique integer `id` values (`1..9`), indexed into a
- *   precomputed O(1) lookup map in `src/index.ts`.
+ * - `/*#__PURE__*\/` annotations on `freezeDeep` (paired with `"sideEffects": false`) are
+ *   required so bundlers can tree-shake unused tables.
+ * - Ordered by `BuildCategory.order` with unique integer `id` values (`1..9`), lazily indexed
+ *   into an O(1) lookup map on first query in `src/index.ts`.
  */
 
 import type { BuildCategory } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 
-export const BUILD_CATEGORIES: readonly BuildCategory[] = freezeDeep([
+export const BUILD_CATEGORIES: readonly BuildCategory[] = /*#__PURE__*/ freezeDeep([
   {
     id: 1,
     order: 1,

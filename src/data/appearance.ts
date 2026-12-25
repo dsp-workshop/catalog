@@ -1,20 +1,24 @@
 /**
- * Generated static catalog of native Dyson Sphere Program speaker tones and building/foundation
- * palette colors extracted from game assets.
+ * Auto-generated from Dyson Sphere Program static game data — do not edit by hand.
+ *
+ * Static catalog of native speaker tones and the indicator/beacon color palette (traffic monitors
+ * and holo beacons).
  *
  * Invariants:
- * - All exported enums, lookup maps, and arrays (`ToneId`, `TONES`, `ALL_TONES`,
- *   `StandardPaletteColor`, `STANDARD_PALETTE_INDICES`, `PALETTE_COLORS`) are deeply frozen via
- *   `freezeDeep` at module load time.
- * - `TONES` maps numeric `ToneId` (`1..24`) in O(1); `ALL_TONES` is ordered by ascending `id`.
- * - `PALETTE_COLORS` is a dense 256-entry (`0..255`) array of 8-digit RGBA hex strings for
- *   direct O(1) index lookup.
+ * - `/*#__PURE__*\/` annotations on `freezeDeep` / `Object.freeze` / `Object.values`
+ *   (paired with `"sideEffects": false`) are required so bundlers can tree-shake unused tables.
+ * - Exported public symbols and types must mirror `spec/appearance.d.ts` (`pnpm check:spec`).
+ * - `TONES` maps numeric `ToneId` (`1..24`) in O(1). `ALL_TONES` inherits ascending numeric
+ *   `id` order from ECMAScript non-negative integer-key enumeration on `Object.values(TONES)`.
+ * - `PALETTE_COLORS` is a dense 256-entry (`0..255`) array of uppercase 8-digit `RRGGBBAA` hex
+ *   strings for direct O(1) index lookup.
  */
 
 import type { ToneProto } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 
-export const ToneId = freezeDeep({
+/** Catalog of all 24 native traffic monitor speaker tone identifiers. */
+export const ToneId = /*#__PURE__*/ freezeDeep({
   Piano1: 1,
   Piano2: 2,
   Bass1: 3,
@@ -40,9 +44,11 @@ export const ToneId = freezeDeep({
   Alarm4: 23,
   Alarm5: 24,
 } as const);
+/** Union of all valid traffic monitor tone identifiers. */
 export type ToneId = (typeof ToneId)[keyof typeof ToneId];
 
-export const StandardPaletteColor = freezeDeep({
+/** Named indices of the 25 standard swatches in the 256-entry DSP indicator/beacon color palette. */
+export const StandardPaletteColor = /*#__PURE__*/ freezeDeep({
   White: 2,
   Red: 13,
   RedOrange: 23,
@@ -69,9 +75,11 @@ export const StandardPaletteColor = freezeDeep({
   HotPink: 237,
   Rose: 247,
 } as const);
+/** Union of standard palette swatch indices. */
 export type StandardPaletteColor = (typeof StandardPaletteColor)[keyof typeof StandardPaletteColor];
 
-export const PALETTE_COLORS: readonly string[] = freezeDeep([
+/** Full 256-entry native DSP palette as uppercase 8-digit RGBA hex strings (for example `"FF342DFF"`). */
+export const PALETTE_COLORS: readonly string[] = /*#__PURE__*/ freezeDeep([
   "FFFFFF00",
   "000000FF",
   "FFFFFFFF",
@@ -330,12 +338,13 @@ export const PALETTE_COLORS: readonly string[] = freezeDeep([
   "E0E0E0FF",
 ]);
 
-export const STANDARD_PALETTE_INDICES: readonly StandardPaletteColor[] = freezeDeep([
+/** Ordered list of the 25 standard swatch indices in {@link PALETTE_COLORS}. */
+export const STANDARD_PALETTE_INDICES: readonly StandardPaletteColor[] = /*#__PURE__*/ freezeDeep([
   2, 13, 23, 33, 43, 52, 63, 73, 82, 91, 103, 113, 123, 135, 145, 154, 164, 174, 186, 196, 206, 216,
   227, 237, 247,
 ]) as readonly StandardPaletteColor[];
 
-export const TONES: Readonly<Record<ToneId, ToneProto>> = freezeDeep({
+export const TONES: Readonly<Record<ToneId, ToneProto>> = /*#__PURE__*/ freezeDeep({
   "1": {
     id: 1,
     symbol: "Piano1",
@@ -530,4 +539,6 @@ export const TONES: Readonly<Record<ToneId, ToneProto>> = freezeDeep({
   },
 }) as Readonly<Record<ToneId, ToneProto>>;
 
-export const ALL_TONES: readonly ToneProto[] = Object.freeze(Object.values(TONES));
+export const ALL_TONES: readonly ToneProto[] = /*#__PURE__*/ Object.freeze(
+  /*#__PURE__*/ Object.values(TONES),
+);

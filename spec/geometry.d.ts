@@ -1,4 +1,4 @@
-/** 2D vector in native game units (blueprint box size or drag-build spacing). */
+/** 2D vector whose units are context-dependent (metres vs grid cells; see individual properties). */
 export interface Vector2 {
   readonly x: number;
   readonly y: number;
@@ -45,7 +45,7 @@ export interface LocalPose {
 
 /** Local-space conveyor port pose in native Unity coordinates (Y-up, metres). */
 export interface PortPose extends LocalPose {
-  /** Unit forward vector derived from {@link rotation}. */
+  /** Unit forward vector (Unity `+Z`, `rotation * (0, 0, 1)`) derived from {@link rotation}. */
   readonly forward: Vector3;
 }
 
@@ -53,7 +53,7 @@ export interface PortPose extends LocalPose {
 export interface LocalizedText {
   /** Simplified Chinese display name (`zh-CN`). */
   readonly zh: string;
-  /** Deterministic English display name (`en-US`). */
+  /** English display name (`en-US`). */
   readonly en: string;
   /** Raw game localization lookup key (`Proto.Name`). */
   readonly key: string;

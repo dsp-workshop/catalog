@@ -4,13 +4,13 @@
 
 零依赖、纯 ES2024 TypeScript 实现的《戴森球计划》（Dyson Sphere Program）原生静态游戏目录库，涵盖物品、建筑预制体、配方、信号图标、警报音色、256 色调色板与建造栏数据。
 
-属于 [戴森工坊（DSP Workshop）](https://dspws.net) 开源生态（[`@dspws/blueprint`](https://github.com/dsp-workshop/blueprint) · [`@dspws/catalog`](https://github.com/dsp-workshop/catalog) · [`@dspws/core`](https://github.com/dsp-workshop/core)）。
+属于 [戴森工坊（DSP Workshop）](https://dspws.net) 开源生态。
 
 ## 收录数据
 
 全部数据对齐《戴森球计划》 **`0.10.35.29659`**，运行时深度冻结，保留游戏原版单位与坐标系（Unity Y 轴朝上、米制、60 Hz Tick、每 Tick 原始能量）：
 
-- **物品（`175` 项）**：`ItemId`、`PrefabItemId`、同族升级链物品联合类型（`ConveyorBeltItemId`、`SorterItemId`、`AssemblingMachineItemId`、`SmelterItemId`、`ChemicalPlantItemId`、`LabItemId`、`GroundCombatDroneItemId`）、`getItem(id)`、`getItems()`。
+- **物品（`175` 项）**：`ItemId`、`PrefabItemId`、同族升级链物品联合类型（`ConveyorBeltItemId`、`SorterItemId`、`AssemblingMachineItemId`、`SmelterItemId`、`ChemicalPlantItemId`、`LabItemId`）、`GroundCombatDroneItemId`、`getItem(id)`、`getItems()`。
 - **建筑预制体（`61` 项）**：原生 `PrefabDesc`，包含碰撞体（`buildColliders`）、带口（`portPoses`）、分拣器槽位（`slotPoses`）、附属挂接区（`addonAreaPoses`、`addonAreaColPoses`、`addonAreaSize`）、陆地/水域检测点、堆叠接口和拖拽连铺参数。四向分流器的多形态模型（`38`–`40`）放在 `alternateModels` 中。
   - 按功能拆分的子系统：`power`、`belt`、`inserter`、`assembler`、`lab`、`fractionator`、`monitor`、`storage`、`tank`、`dispenser`、`station`、`miner`、`ejector`、`silo`、`turret`、`beacon`、`fieldGenerator`、`battleBase` 和 `marker`。
   - 查询接口：`getPrefab(itemId)`、`getPrefabByModelIndex(modelIndex)`、`getPrefabs()`。
@@ -55,9 +55,9 @@ const categories = getBuildCategories();
 
 ## 设计保证
 
-- 在 `"types": []` 下以纯 ES2024 编译，无运行时依赖，在 Node.js（`>=22`）、浏览器和 Web Worker 中行为一致。
+- 只依赖标准 ES2024 内建 API，不依赖 Node.js 或 DOM 全局对象，零运行时依赖，在 Node.js（`>=22`）、浏览器和 Web Worker 中行为一致。
 - 导出数组和记录在运行时深度冻结，下游可直接共享引用，无需自行拷贝。
-- 全部 `get*` 查找函数均基于预建 `Map` 或数组表，查询复杂度为 `O(1)`。
+- 主键查表函数（`getItem`、`getPrefab`、`getRecipe`、`getSignalIcon`、`getTone`、`getPaletteColor`）直接对冻结表执行 `O(1)` 查询；传入已知 ID 联合类型时返回非空 `T`，传入任意 `number` 时返回 `T | undefined`。二级索引函数（`getPrefabByModelIndex`、`getRecipesByType`、`getBuildCategory`）在首次查询时惰性构建 `Map`，后续保持 `O(1)`（`getRecipesByType` 对未知或无配方的类型返回共享的冻结空数组），打包器可以按需裁剪未使用的数据表。
 - 公开导出与 [spec/index.d.ts](./spec/index.d.ts) 双向校验一致。
 
 ## 详细文档与 Agent Skill

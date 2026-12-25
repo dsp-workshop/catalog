@@ -12,12 +12,20 @@ export interface AlternateModelSpec {
   readonly lapJoint: Vector3;
   /** Native culling height in metres. */
   readonly cullingHeight: number;
+  /** Whether this model variant carries a primary single build collider. */
+  readonly hasBuildCollider: boolean;
+  /** Primary build collider descriptor for this model variant in metres. */
+  readonly buildCollider: ColliderData;
   /** All native colliders (build and physics) in metres. */
   readonly colliders: readonly ColliderData[];
   /** Build-placement colliders in metres. */
   readonly buildColliders: readonly ColliderData[];
   /** Ground-support land check points in metres. */
   readonly landPoints: readonly Vector3[];
+  /** Selection bounding box center offset for this model variant in metres. */
+  readonly selectCenter: Vector3;
+  /** Selection bounding box size for this model variant in metres. */
+  readonly selectSize: Vector3;
 }
 
 /** Native `PrefabDesc` power-grid, generation, storage, and consumption fields (raw ticks/energy units). */
@@ -108,31 +116,41 @@ export interface PrefabLabSpec {
 
 /** Native fractionator fields on `PrefabDesc`. */
 export interface PrefabFractionatorSpec {
+  /** Maximum fluid input buffer count. */
   readonly fluidInputMax: number;
+  /** Maximum product output buffer count. */
   readonly productOutputMax: number;
+  /** Maximum fluid output buffer count. */
   readonly fluidOutputMax: number;
 }
 
 /** Native traffic monitor fields on `PrefabDesc`. */
 export interface PrefabMonitorSpec {
+  /** Target cargo byte threshold before triggering an alert. */
   readonly targetCargoBytes: number;
+  /** Rolling sampling period in native game ticks (`60` ticks = `1` second). */
   readonly periodTickCount: number;
 }
 
 /** Native storage depot grid dimensions on `PrefabDesc`. */
 export interface PrefabStorageSpec {
+  /** Storage grid column count. */
   readonly col: number;
+  /** Storage grid row count. */
   readonly row: number;
 }
 
 /** Native fluid storage tank capacity on `PrefabDesc`. */
 export interface PrefabTankSpec {
+  /** Maximum stored fluid count. */
   readonly fluidStorageCount: number;
 }
 
 /** Native logistics distributor fields on `PrefabDesc`. */
 export interface PrefabDispenserSpec {
+  /** Maximum assigned logistics courier bots. */
   readonly maxCourierCount: number;
+  /** Maximum internal energy buffer in joules. */
   readonly maxEnergyAcc: number;
 }
 
@@ -141,12 +159,19 @@ export interface PrefabStationSpec {
   readonly isStellar: boolean;
   readonly isCollector: boolean;
   readonly isVeinCollector: boolean;
+  /** Base per-slot item storage limit before tech bonuses. */
   readonly maxItemCount: number;
+  /** Maximum distinct item slots. */
   readonly maxItemKinds: number;
+  /** Maximum planetary logistics drones. */
   readonly maxDroneCount: number;
+  /** Maximum interstellar logistics vessels. */
   readonly maxShipCount: number;
+  /** Maximum internal energy buffer in joules. */
   readonly maxEnergyAcc: number;
+  /** Local drone launch/landing anchor offset in metres (Unity Y-up). */
   readonly dronePos: Vector3;
+  /** Local vessel launch/landing anchor offset in metres (Unity Y-up). */
   readonly shipPos: Vector3;
 }
 
@@ -162,15 +187,21 @@ export interface PrefabMinerSpec {
 
 /** Native EM-Rail Ejector fields on `PrefabDesc`. */
 export interface PrefabEjectorSpec {
+  /** Charge duration per shot in native game ticks. */
   readonly chargeFrame: number;
+  /** Cooldown duration between shots in native game ticks. */
   readonly coldFrame: number;
+  /** Required projectile item ID. */
   readonly bulletId: ItemId;
 }
 
 /** Native Vertical Launching Silo fields on `PrefabDesc`. */
 export interface PrefabSiloSpec {
+  /** Charge duration per launch in native game ticks. */
   readonly chargeFrame: number;
+  /** Cooldown duration between launches in native game ticks. */
   readonly coldFrame: number;
+  /** Required rocket item ID. */
   readonly bulletId: ItemId;
 }
 
@@ -189,38 +220,55 @@ export interface PrefabTurretSpec {
   /** Native muzzle interval scaled by `10000`. */
   readonly muzzleInterval: number;
   readonly muzzleCount: number;
+  /** Minimum ground attack range in metres. */
   readonly minAttackRange: number;
+  /** Maximum ground attack range in metres. */
   readonly maxAttackRange: number;
+  /** Maximum space attack range in metres. */
   readonly spaceAttackRange: number;
+  /** Maximum upward barrel pitch angle in degrees. */
   readonly pitchUpMax: number;
+  /** Maximum downward barrel pitch angle in degrees. */
   readonly pitchDownMax: number;
+  /** Turret damage multiplier. */
   readonly damageScale: number;
 }
 
 /** Native Signal Tower fields on `PrefabDesc`. */
 export interface PrefabBeaconSpec {
+  /** Ground defense signal coverage radius in metres. */
   readonly signalRadius: number;
+  /** Space defense signal coverage range in metres. */
   readonly spaceSignalRange: number;
 }
 
 /** Native Planetary Shield Generator fields on `PrefabDesc`. */
 export interface PrefabFieldGeneratorSpec {
+  /** Shield energy buffer capacity in native energy units. */
   readonly energyCapacity: number;
+  /** Base shield maintenance energy demand in native energy units per tick. */
   readonly energyRequire0: number;
+  /** Full-load shield recharge energy demand in native energy units per tick. */
   readonly energyRequire1: number;
 }
 
 /** Native Battlefield Analysis Base fields on `PrefabDesc`. */
 export interface PrefabBattleBaseSpec {
+  /** Maximum internal energy buffer in joules. */
   readonly maxEnergyAcc: number;
+  /** Loot pickup radius in metres. */
   readonly pickRange: number;
+  /** Maximum deployed construction drones. */
   readonly constructionDroneCount: number;
+  /** Construction drone operating radius in metres. */
   readonly constructionRange: number;
 }
 
 /** Native Holo Beacon (`MarkerDesc`) fields on `PrefabDesc`. */
 export interface PrefabMarkerSpec {
+  /** Default beacon projection height in metres. */
   readonly defaultHeight: number;
+  /** Default beacon projection radius in metres. */
   readonly defaultRadius: number;
 }
 
@@ -240,13 +288,13 @@ export interface PrefabDesc {
   /** Model geometry descriptors for multi-model buildings, including the primary model entry (e.g., Splitter `[38, 39, 40]`; empty when single-model). */
   readonly alternateModels: readonly AlternateModelSpec[];
 
-  /** Whether this prefab defines a build collider. */
+  /** Whether this prefab defines a primary single bounding-envelope build collider. */
   readonly hasBuildCollider: boolean;
-  /** Primary build collider in metres. */
+  /** Single bounding-envelope build collider in metres. */
   readonly buildCollider: ColliderData;
-  /** All native colliders (build and physics) in metres. */
+  /** All native colliders (build-placement plus physics/selection colliders) in metres. */
   readonly colliders: readonly ColliderData[];
-  /** All build-placement colliders in metres. */
+  /** Exact multi-part build-placement colliders in metres. */
   readonly buildColliders: readonly ColliderData[];
   /** Conveyor belt port poses in metres. */
   readonly portPoses: readonly PortPose[];
@@ -254,7 +302,7 @@ export interface PrefabDesc {
   readonly slotPoses: readonly LocalPose[];
   /** Native `EAddonType` (`0` = None, `1` = Belt, `2` = Storage). */
   readonly addonType: number;
-  /** Addon attachment poses in metres (covers belt addons `addonType: 1` and storage addons such as `LogisticsDistributor`, `addonType: 2`). */
+  /** Addon attachment poses in metres (belt-mounted addons including the 6 belt-fed combat turrets with `addonType: 1`, plus `LogisticsDistributor` with `addonType: 2`). */
   readonly addonAreaPoses: readonly LocalPose[];
   /** Addon collision-exemption poses in metres (belt and storage addons). */
   readonly addonAreaColPoses: readonly LocalPose[];
@@ -264,13 +312,13 @@ export interface PrefabDesc {
   readonly landPoints: readonly Vector3[];
   /** Native vertical land offset in metres. */
   readonly landOffset: number;
-  /** Whether placement over liquid terrain is allowed. */
+  /** Whether optional placement over liquid terrain is allowed. */
   readonly allowBuildInWater: boolean;
-  /** Liquid intake sampling points in metres (non-empty on Water Pump and Geothermal Power Station for lava placement checks). */
+  /** Required liquid/lava sampling points in metres (non-empty on Water Pump and Geothermal Power Station). */
   readonly waterPoints: readonly Vector3[];
   /** Accepted liquid identifiers (for example `[1000, 1116]` for Water/Sulfuric Acid, `[-1]` for Lava). */
   readonly waterTypes: readonly number[];
-  /** Native blueprint bounding box footprint. */
+  /** Native blueprint bounding box footprint in metres (`x` = local X width, `y` = local Z depth). */
   readonly blueprintBoxSize: Vector2;
   /** Native culling height in metres. */
   readonly cullingHeight: number;
@@ -292,8 +340,11 @@ export interface PrefabDesc {
   readonly dragBuild: boolean;
   readonly dragBuildByGrid: boolean;
   readonly dragBuildByRect: boolean;
+  /** Default drag-build spacing in metres (`x` = local X width, `y` = local Z depth). */
   readonly dragBuildDist: Vector2;
+  /** Drag-build grid spacing override in grid cells. */
   readonly dragBuildGridDistOverride: Vector2;
+  /** Shift-snap grid interval in grid cells. */
   readonly shiftSnapGridInterval: number;
 
   /** Native selection box and sign icon placement in metres. */

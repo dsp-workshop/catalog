@@ -81,6 +81,42 @@ describe("@dspws/catalog", () => {
     expect(splitter.modelIndex).toBe(38);
     expect(splitter.modelCount).toBe(3);
     expect(splitter.alternateModels).toHaveLength(3);
+    const alt38 = splitter.alternateModels.find((m) => m.modelIndex === 38);
+    const alt39 = splitter.alternateModels.find((m) => m.modelIndex === 39);
+    const alt40 = splitter.alternateModels.find((m) => m.modelIndex === 40);
+    expect(alt38).toBeDefined();
+    expect(alt39).toBeDefined();
+    expect(alt40).toBeDefined();
+    expect(Object.isFrozen(alt38)).toBe(true);
+    expect(Object.isFrozen(alt39)).toBe(true);
+    expect(Object.isFrozen(alt40)).toBe(true);
+    expect(alt38?.hasBuildCollider).toBe(true);
+    expect(alt39?.hasBuildCollider).toBe(true);
+    expect(alt40?.hasBuildCollider).toBe(true);
+    expect(alt38?.selectSize).toEqual({
+      x: Math.fround(2.7),
+      y: Math.fround(2.4),
+      z: Math.fround(2.7),
+    });
+    expect(alt39?.selectSize).toEqual({
+      x: Math.fround(2.0),
+      y: Math.fround(2.94),
+      z: Math.fround(2.7),
+    });
+    expect(alt40?.selectSize).toEqual({
+      x: Math.fround(2.7),
+      y: Math.fround(2.96),
+      z: Math.fround(2.7),
+    });
+    expect(alt38?.selectCenter.y).toBe(Math.fround(1.2));
+    expect(alt39?.selectCenter.y).toBe(Math.fround(1.47));
+    expect(alt40?.selectCenter.y).toBe(Math.fround(1.48));
+    expect(alt38?.buildCollider.pos.y).toBe(Math.fround(1.15));
+    expect(alt39?.buildCollider.pos.y).toBe(Math.fround(1.3));
+    expect(alt40?.buildCollider.pos.y).toBe(Math.fround(1.3));
+    expect(alt38?.buildCollider.ext.x).toBe(Math.fround(1.19));
+    expect(alt39?.buildCollider.ext.x).toBe(Math.fround(0.825));
+    expect(alt40?.buildCollider.ext.x).toBe(Math.fround(1.19));
     expect(getPrefabByModelIndex(38)?.itemId).toBe(ItemId.Splitter);
     expect(getPrefabByModelIndex(39)?.itemId).toBe(ItemId.Splitter);
     expect(getPrefabByModelIndex(40)?.itemId).toBe(ItemId.Splitter);

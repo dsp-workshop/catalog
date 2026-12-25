@@ -1,20 +1,25 @@
 /**
- * Generated static catalog of all 61 native Dyson Sphere Program `PrefabDesc` building geometry,
- * collider, port/slot, and capability descriptors (`PREFABS`, `ALL_PREFABS`) extracted from game
- * prefab assets in Unity local coordinates (Y-up, metres).
+ * Auto-generated from Dyson Sphere Program static game data — do not edit by hand.
+ *
+ * Static catalog of all 61 native `PrefabDesc` building geometry, collider,
+ * port/slot, and capability descriptors (`PREFABS`, `ALL_PREFABS`) in Unity local coordinates
+ * (Y-up, metres).
  *
  * Invariants:
- * - Deeply frozen via `freezeDeep` at module load time; safe to share without cloning.
- * - `PREFABS` provides O(1) lookup keyed by native `PrefabItemId`.
- * - `ALL_PREFABS` is strictly ordered by ascending `itemId`, which also establishes deterministic
- *   lowest-`itemId` tie-breaking for reverse `modelIndex` lookups in `src/index.ts`.
+ * - `/*#__PURE__*\/` annotations on `freezeDeep` / `Object.freeze` / `Object.values`
+ *   (paired with `"sideEffects": false`) are required so bundlers can tree-shake unused tables.
+ * - `PREFABS` provides O(1) lookup keyed by native `PrefabItemId`. `OrbitalCollector` and
+ *   `Foundation` are excluded as non-ground prefabs.
+ * - `ALL_PREFABS` inherits ascending numeric `itemId` order from ECMAScript non-negative
+ *   integer-key enumeration on `Object.values(PREFABS)`. This order determines lowest-`itemId`
+ *   tie-breaking on shared `modelIndex: 46` (`Accumulator` / `AccumulatorFull`).
  */
 
 import type { PrefabDesc } from "../contracts.js";
 import { freezeDeep } from "../freeze.js";
 import type { PrefabItemId } from "./items.js";
 
-export const PREFABS: Readonly<Record<PrefabItemId, PrefabDesc>> = freezeDeep({
+export const PREFABS: Readonly<Record<PrefabItemId, PrefabDesc>> = /*#__PURE__*/ freezeDeep({
   "2001": {
     itemId: 2001,
     modelIndex: 35,
@@ -1148,6 +1153,28 @@ export const PREFABS: Readonly<Record<PrefabItemId, PrefabDesc>> = freezeDeep({
           z: 0,
         },
         cullingHeight: 2.799999952316284,
+        hasBuildCollider: true,
+        buildCollider: {
+          idType: 587202560,
+          pos: {
+            x: 0,
+            y: 1.149999976158142,
+            z: 0,
+          },
+          ext: {
+            x: 1.190000057220459,
+            y: 1.149999976158142,
+            z: 1.190000057220459,
+          },
+          radius: 0,
+          q: {
+            x: 0,
+            y: 0,
+            z: 0,
+            w: 1,
+          },
+          link: 0,
+        },
         colliders: [
           {
             idType: 587202560,
@@ -1300,6 +1327,16 @@ export const PREFABS: Readonly<Record<PrefabItemId, PrefabDesc>> = freezeDeep({
             z: 0,
           },
         ],
+        selectCenter: {
+          x: 0,
+          y: 1.2000000476837158,
+          z: 0,
+        },
+        selectSize: {
+          x: 2.700000047683716,
+          y: 2.4000000953674316,
+          z: 2.700000047683716,
+        },
       },
       {
         modelIndex: 39,
@@ -1383,6 +1420,28 @@ export const PREFABS: Readonly<Record<PrefabItemId, PrefabDesc>> = freezeDeep({
           z: 0,
         },
         cullingHeight: 3.4000000953674316,
+        hasBuildCollider: true,
+        buildCollider: {
+          idType: 587202560,
+          pos: {
+            x: 0,
+            y: 1.2999999523162842,
+            z: 0,
+          },
+          ext: {
+            x: 0.824999988079071,
+            y: 1.2000000476837158,
+            z: 1.190000057220459,
+          },
+          radius: 0,
+          q: {
+            x: 0,
+            y: 0,
+            z: 0,
+            w: 1,
+          },
+          link: 0,
+        },
         colliders: [
           {
             idType: 587202560,
@@ -1482,6 +1541,16 @@ export const PREFABS: Readonly<Record<PrefabItemId, PrefabDesc>> = freezeDeep({
             z: 0.6000000238418579,
           },
         ],
+        selectCenter: {
+          x: 0,
+          y: 1.4700000286102295,
+          z: 0,
+        },
+        selectSize: {
+          x: 2,
+          y: 2.940000057220459,
+          z: 2.700000047683716,
+        },
       },
       {
         modelIndex: 40,
@@ -1565,6 +1634,28 @@ export const PREFABS: Readonly<Record<PrefabItemId, PrefabDesc>> = freezeDeep({
           z: 0,
         },
         cullingHeight: 3.4000000953674316,
+        hasBuildCollider: true,
+        buildCollider: {
+          idType: 587202560,
+          pos: {
+            x: 0,
+            y: 1.2999999523162842,
+            z: 0,
+          },
+          ext: {
+            x: 1.190000057220459,
+            y: 1.2000000476837158,
+            z: 1.190000057220459,
+          },
+          radius: 0,
+          q: {
+            x: 0,
+            y: 0,
+            z: 0,
+            w: 1,
+          },
+          link: 0,
+        },
         colliders: [
           {
             idType: 587202560,
@@ -1717,6 +1808,16 @@ export const PREFABS: Readonly<Record<PrefabItemId, PrefabDesc>> = freezeDeep({
             z: 0,
           },
         ],
+        selectCenter: {
+          x: 0,
+          y: 1.4800000190734863,
+          z: 0,
+        },
+        selectSize: {
+          x: 2.700000047683716,
+          y: 2.9600000381469727,
+          z: 2.700000047683716,
+        },
       },
     ],
     hasBuildCollider: true,
@@ -19536,4 +19637,6 @@ export const PREFABS: Readonly<Record<PrefabItemId, PrefabDesc>> = freezeDeep({
   },
 }) as Readonly<Record<PrefabItemId, PrefabDesc>>;
 
-export const ALL_PREFABS: readonly PrefabDesc[] = Object.freeze(Object.values(PREFABS));
+export const ALL_PREFABS: readonly PrefabDesc[] = /*#__PURE__*/ Object.freeze(
+  /*#__PURE__*/ Object.values(PREFABS),
+);

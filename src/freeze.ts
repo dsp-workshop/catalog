@@ -4,7 +4,9 @@
  * Recursively freezes static catalog object/array trees in place during module initialization so
  * accidental mutations throw in strict mode instead of corrupting shared singleton lookup tables.
  * Intentionally assumes acyclic plain-object/array data (generated static JSON-like tables) to
- * avoid `WeakSet` allocation overhead at startup.
+ * avoid `WeakSet` allocation overhead at startup. Callers pass freshly allocated unaliased
+ * literals under `"sideEffects": false` with `/*#__PURE__*\/`, so `freezeDeep` must stay free of
+ * external side effects to remain safely tree-shakable.
  */
 
 /** Recursively freezes an object graph in place and returns it. */

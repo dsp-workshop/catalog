@@ -1,7 +1,12 @@
 import type { IconDescriptor, LocalizedText } from "./geometry.js";
 import type { ItemId } from "./items.js";
 
-/** Native `ERecipeType` enum values. */
+/**
+ * Native `ERecipeType` enum values.
+ *
+ * `None` (`0`), `Exchange` (`6`), and `PhotonStore` (`7`) currently have 0 native recipes;
+ * `getRecipesByType` returns a shared frozen empty array for them.
+ */
 export declare const RecipeType: {
   readonly None: 0;
   readonly Smelt: 1;

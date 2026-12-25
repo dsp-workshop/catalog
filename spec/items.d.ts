@@ -306,14 +306,14 @@ export interface ItemProto {
   readonly hasMainCraft: boolean;
   /** Native inspector property row codes (`ItemProto.PropertyIds`). */
   readonly propertyCodes: readonly number[];
-  /** In-place upgrade chain item identifiers (empty if non-upgradable). */
+  /** In-place upgrade chain item identifiers, including this item's own `id` (empty if non-upgradable). */
   readonly upgrades: readonly ItemId[];
   /** Primary native `ModelProto.ID` (`0` if non-placeable or terrain). */
   readonly modelIndex: number;
   readonly modelCount: number;
   /** Native replicator / inventory grid index. */
   readonly gridIndex: number;
-  /** Native build-bar slot index (`0` if not in build bar). */
+  /** Native build-bar slot index packed as `categoryId * 100 + slot` (`0` if not in build bar). */
   readonly buildIndex: number;
   /** Native build-tool mode (`0` if non-buildable). */
   readonly buildMode: number;
