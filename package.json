@@ -1,6 +1,6 @@
 {
   "name": "@dspws/catalog",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency Dyson Sphere Program native static game catalog (items, prefabs, recipes, signal icons, tones, palettes, and build menu).",
   "license": "MIT",
   "type": "module",
